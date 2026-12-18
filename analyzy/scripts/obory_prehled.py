@@ -1,4 +1,4 @@
-"""Tabulka D.4 (příloha D): zastoupení studovaných oborů po kohortách.
+"""Tabulka D.3 (příloha D; do 18. 12. 2026 tabulka D.4, názvy výstupů D4_obory* zůstávají): zastoupení studovaných oborů po kohortách.
 
 Rozhodnutí autora 10. 10. 2026 (připomínky B5-170 a B5-171): popis vzorků v oddílu 4.2
 („převážně studentů předmětových (aprobačních) oborů“) doložit tabulkou zastoupení
@@ -58,7 +58,7 @@ hodnoty kromě tělesné výchovy):
 Výstupy:
   vystupy/tabulky/D4_obory.csv        – dlouhá tabulka (vlna × řádek): n, %, příznak sloučení
   vystupy/tabulky/D4_obory_cisla.csv  – manifest (metric,value) čísel, která uvádí příloha D
-Na konci skript vypíše řádky Markdown tabulky D.4 (pro kontrolu proti příloze D).
+Na konci skript vypíše řádky Markdown tabulky D.3 (pro kontrolu proti příloze D).
 
 Užití (z habilitace-1): python analyzy/scripts/obory_prehled.py
 """
@@ -272,7 +272,7 @@ def main() -> None:
     wide = tab.pivot(index="radek", columns="vlna", values="bunka").reindex(
         index=SKUPINY_PORADI + [R_CELKEM, R_CHYBI, R_DRUHY], columns=[POPISKY[w] for w in VLNY])
     print(wide.to_string())
-    print("\nMarkdown (Tabulka D.4):")
+    print("\nMarkdown (Tabulka D.3):")
     print("| Skupina oborů (první obor) | Viněty 2019 | " + " | ".join(dot) + " |")
     print("|" + "-" * 23 + "|" + "|".join(["-" * 10 + ":"] * len(VLNY)) + "|")
     for idx, row in wide.iterrows():

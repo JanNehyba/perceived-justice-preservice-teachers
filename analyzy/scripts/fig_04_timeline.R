@@ -49,7 +49,7 @@ TXT <- list(
     coh = c(
       "2019\npilotní\nverze 1",
       sprintf("2020\nn = %s\npilotní\nverze 2", N$y2020),
-      sprintf("2021\nn = %s\nzásobník\npoložek", N$y2021),
+      sprintf("2021\nn = %s\nvýchozí soubor\npoložek", N$y2021),
       sprintf("2022\nn = %s\n26 položek\n+ BIDR", N$y2022),
       sprintf("2023\nn = %s\nfinální\nnástroj", N$y2023),
       sprintf("2024\nn = %s\nfinální\nnástroj", N$y2024),

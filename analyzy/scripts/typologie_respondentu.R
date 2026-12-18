@@ -1,11 +1,11 @@
 #!/usr/bin/env Rscript
 # =============================================================================
 # typologie_respondentu.R
-# Kap. 5 (studie 1, viněty, n = 315), oddíl 5.3.3 (v knize jen jednou větou, rozhodnutí autora 13. 10. 2026): obsahují data stabilní typy respondentů?
+# Kap. 5 (studie 1, viněty, n = 315), doplňková analýza (kniha ji nevykazuje, viz oddíl 4.6): obsahují data stabilní typy respondentů?
 #
 # Spuštění v referenčním prostředí (verze balíčků podle analyzy/renv.lock):
 #   MSYS_NO_PATHCONV=1 docker run --rm --entrypoint /bin/bash \
-#     -v "C:\\Users\\Nehyba\\habilitace\\habilitace-1:/hab" hab1-binder-test4 \
+#     -v "<cesta k repozitáři>:/hab" hab1-binder-test4 \
 #     -lc "cd /hab/analyzy && Rscript --no-init-file scripts/typologie_respondentu.R"
 # Ladicí běh se zmenšeným počtem opakování (výstupy jen do dočasné složky):
 #   ... -lc "cd /hab/analyzy && TYPOLOGIE_QUICK=1 Rscript --no-init-file scripts/typologie_respondentu.R"
@@ -20,8 +20,7 @@
 # Existující výstupy notebooku 10_vinety.qmd (05_cisla.csv, 05_vinety_*.csv) se NEMĚNÍ.
 #
 # -----------------------------------------------------------------------------
-# KRITÉRIA „STABILNÍCH TYPŮ“ (stanovena 13. 10. 2026 PŘED prvním spuštěním skriptu;
-# prahy převzaty ze zadání beze změny, doplněna jen jejich operacionalizace)
+# KRITÉRIA „STABILNÍCH TYPŮ“
 # -----------------------------------------------------------------------------
 # Kandidátní metody (všechny nezávislé na pořadí řádků):
 #   ward_kons  konsenzuální Ward (ward.D2 na z-skórech) přes N_PERM náhodných pořadí řádků;
@@ -41,7 +40,7 @@
 #    a bootstrapový LRT (mclustBootstrapLRT) podporuje právě k profilů: test (k−1) vs. k p < 0,05
 #    a test k vs. (k+1) p ≥ 0,05.
 # Řešení se vykládá jako stabilní typy, jen když některá dvojice metod splní K1 a obě metody K2 i K3.
-# K4 (doplňková kontrola artefaktu, stanovena předem; Bauer & Curran, 2003): LPA předpokládá
+# K4 (doplňková kontrola artefaktu; Bauer & Curran, 2003): LPA předpokládá
 #    normální rozdělení uvnitř profilů; u šikmých sedmibodových hodnocení může volit více profilů
 #    i v jediné populaci. Proto se simuluje N_NULL datových souborů z jediné populace se stejnými
 #    marginálními rozděleními a Spearmanovými korelacemi (gaussovská kopula). Pokud zlepšení BIC
@@ -78,7 +77,7 @@ KS      <- 2:5                        # počty skupin u shlukování
 GS      <- 1:5                        # počty profilů u LPA
 MODELY  <- c("EEI", "VVI", "EEE", "VVV")
 
-# prahy kritérií (stanoveno předem)
+# prahy kritérií
 KRIT <- list(ari = 0.65, jaccard = 0.75, silueta = 0.25, entropie = 0.80,
              min_podil = 0.05, alfa = 0.05)
 

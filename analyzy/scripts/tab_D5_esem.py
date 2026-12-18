@@ -1,9 +1,9 @@
-"""Tabulka D.5 (příloha D): úplné standardizované náboje ESEM, vlna 2024 a ověřovací kohorta 2026.
+"""Tabulka D.4 (příloha D; do 18. 12. 2026 tabulka D.5, název skriptu zůstává): úplné standardizované náboje ESEM, vlna 2024 a ověřovací kohorta 2026.
 
 Generuje se z vystupy/tabulky/07_esem_loadings_2024.csv a 07_esem_loadings_2026.csv (notebook
 20_psychometrie.qmd, chunk esem-loadings) a z přiřazení faktorů k principům v 07_cisla.csv
 (klíče esem24_factor_map, esem26_factor_map). Vkládá se do kapitoly/cs/appendix-D-supplementary-tables.md
-mezi značky <!-- tab-D5 start --> a <!-- tab-D5 end -->. Ručně se nepřepisuje (audit A08, 13. 10. 2026).
+mezi značky <!-- tab-D4 start --> a <!-- tab-D4 end -->. Ručně se nepřepisuje (audit A08, 13. 10. 2026).
 
 Užití (z habilitace-1): python analyzy/scripts/tab_D5_esem.py
 """
@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TAB = ROOT / "vystupy" / "tabulky"
 DST = ROOT / "kapitoly" / "cs" / "appendix-D-supplementary-tables.md"
-START, END = "<!-- tab-D5 start -->", "<!-- tab-D5 end -->"
+START, END = "<!-- tab-D4 start -->", "<!-- tab-D4 end -->"
 ORDER = ["procedural", "equality", "needs", "merit"]
 SHORT = {"procedural": "Proc.", "equality": "Rovn.", "needs": "Potř.", "merit": "Zásl."}
 GROUP = {"procedural": "Procedurální", "equality": "Rovnost", "needs": "Potřeby", "merit": "Zásluhy"}
@@ -55,7 +55,7 @@ head = "| Položka | " + " | ".join(
 # relativní šířky sloupců v sazbě: první sloupec širší (položka, mezititulky principů)
 sep = "|" + "-" * 14 + "|" + ("-" * 7 + ":|") * 8
 lines = [
-    "**Tabulka D.5.** Standardizované náboje ESEM (WLSMV, rotace geomin): konfirmační vlna 2024 "
+    "**Tabulka D.4.** Standardizované náboje ESEM (WLSMV, rotace geomin): konfirmační vlna 2024 "
     "(n = 333) a ověřovací kohorta 2026 (n = 164)",
     "",
     head,
@@ -91,4 +91,4 @@ a = t.index(START) + len(START)
 b = t.index(END)
 t = t[:a] + "\n" + "\n".join(lines) + "\n" + t[b:]
 DST.write_bytes(t.replace("\n", nl).encode("utf-8"))
-print(f"Tabulka D.5: {len(items)} položek zapsáno do {DST.name}")
+print(f"Tabulka D.4: {len(items)} položek zapsáno do {DST.name}")
