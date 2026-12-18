@@ -9,7 +9,7 @@ execute: { warning: false, message: false }
 ---
 
 <!--
-  P5 / E4 per analyzy/PLAN-analyz.md. Three-tier comparability framework.
+  Cross-wave comparison (chapter 8). Three-tier comparability framework.
   Freezes numbers to ../vystupy/tabulky/08_cisla.csv.
   Tier 1 {2023,2024,2026}: invariance + latent means.
   Tier 2 {2021,2022}: structural replication only (scale boundary; no mean/threshold comparison).

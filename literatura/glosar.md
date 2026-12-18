@@ -87,7 +87,7 @@ Jednotná česká terminologie knihy a anglické ekvivalenty pro anglický abstr
 | research programme | výzkum, výzkumný projekt | **NE** „program" o tomto výzkumu (B1-033); studijní program zůstává |
 | evidence | výsledky, zjištění, empirická opora | **NE** „doklady" (B1-038); část knihy „Empirické studie" |
 | to fix (a rule) | vymezit, stanovit | **NE** „fixovat", „zafixovat" (B1-037) |
-| pre-registration | **NE** „předregistrace" | žádná veřejná předregistrace nebyla; jen analytický plán (D1); slovo stojí jen v záporné větě 4.5 („Nejde o veřejnou předregistraci") |
+| pre-registration | **NE** „předregistrace" | žádná předregistrace nebyla; slovo se v knize nepoužívá |
 | pilot version | pilotní verze dotazníku | verze 1 (2019) a 2 (2020) (D3) |
 | statistical "translation" | pojetí, model | **NE** „překlad" ve smyslu statistického modelu (B6-304) |
 | symptom (network psychometrics) | projev, ukazatel | **NE** „symptom" u pedagogického konstruktu |
@@ -135,7 +135,6 @@ Pojmy navržené ve zprávách o čitelnosti. Vysvětlení je ve znění, jaké 
 |----|----|----------|
 | convenience sample | příležitostný výběr | tvoří ho ti, kdo jsou pro výzkum snadno dostupní (4.2) |
 | probability sample | pravděpodobnostní výběr | každý člen populace má známou nenulovou pravděpodobnost, že se dostane do vzorku; nepoužit (4.2) |
-| analysis plan | analytický plán | písemný plán analýz z července 2026, sepsaný před jejich spuštěním (4.5); **NE** předregistrace |
 | anchors (of a response scale) | kotvy (stupnice) | slovní popisy stupňů odpovědi (4.3, 6.6, C.1); kotvy souhlasu × kotvy spravedlnosti |
 | thresholds | prahy | hranice mezi sousedními odpověďovými kategoriemi (4.4, 6.6, 7.2, 8.1) |
 | intercept | intercept; výchozí úroveň položky | shodné intercepty (skalární úroveň invariance): studenti se stejnou úrovní faktoru volí v průměru stejné odpovědi bez ohledu na kohortu (plně 4.4; připomínka „výchozí úrovně položek; studenti se stejnou úrovní faktoru volí v průměru stejné odpovědi“ v 7.2 a 8.2.1) |

@@ -14,7 +14,7 @@ execute:
 ---
 
 <!--
-  P2 / E1 per analyzy/PLAN-analyz.md. Reproducible source of truth for chapter 5.
+  Vignettes (chapter 5). Reproducible source of truth for chapter 5.
   Freezes all cited numbers to ../vystupy/tabulky/ (manifest 05_cisla.csv).
   Run standalone (no quarto):  from analyzy/  ->  Rscript -e 'knitr::purl("notebooks/10_vinety.qmd","/tmp/10_vinety.R"); source("/tmp/10_vinety.R", chdir=TRUE)'
   Data are read-only; this notebook only WRITES to ../vystupy/.

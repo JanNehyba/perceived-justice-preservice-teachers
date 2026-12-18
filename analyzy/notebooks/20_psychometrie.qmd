@@ -9,7 +9,7 @@ execute: { warning: false, message: false }
 ---
 
 <!--
-  P3 / E2 per analyzy/PLAN-analyz.md. Reproducible source for chapter 7.3 (+ completing 6.4).
+  Psychometrics. Reproducible source for chapter 7.3 (+ completing 6.4).
   Freezes numbers to ../vystupy/tabulky/ : 06_cisla.csv (E2.0 = 2021 replication),
   07_cisla.csv (E2.2-2.7 = final n=744). Data read-only; writes only ../vystupy/.
   Run standalone (no quarto), from analyzy/:
@@ -222,7 +222,7 @@ if(!is.null(fits$fourF)){
   p7("max_factor_cor_4F", round(max(psi[lower.tri(psi)]),3))
   p7("mean_abs_factor_cor_4F", round(mean(abs(psi[lower.tri(psi)])),3))
 }
-# ESEM factor correlations — pre-registered CFA-vs-ESEM inflation check (E2.3f):
+# ESEM factor correlations — CFA-vs-ESEM inflation check:
 # if ESEM factor correlations are NOT lower than CFA's, the ICM-CFA misfit was not
 # driven by inflated factor correlations, and ESEM's gain is the freed cross-loadings.
 if(!is.null(fits$esem)){
@@ -262,7 +262,7 @@ if(!is.null(fits$fourF)){
 ## E2.3b — Holdout replication on 2026 (n=164; confirmatory only, no modifications)
 
 ```{r holdout}
-# Pre-registered: the untouched 2026 wave validates the focal 4F and the winning ESEM.
+# The 2026 wave (not used in exploration or model selection) validates the focal 4F and the winning ESEM.
 # Judged on fit replication + parameter congruence with 2024 (not strict cutoffs; n=164).
 if(!is.null(fits$fourF)){
   f26 <- tryCatch(cfa_ord(m4F, X26), error=function(e){message("4F/2026: ",conditionMessage(e));NULL})

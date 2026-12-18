@@ -35,8 +35,7 @@ byl na pokyn autora vyřazen a smazán (10. 7. 2026).
 Sloupce: `resp_id, wave, datum, pohlavi, rok_narozeni, obor1, obor2, zkusenost,
 item_01..item_26`. Hodnoty 1–7, **0 chybějících**. Identický nástroj i škála ve všech
 třech vlnách → jediný soubor, kde je legitimní plná invariance/NCT napříč vlnami.
-**2 řádky s duplicitním vzorcem odpovědí** (dohledatelné přes `resp_id`; senzitivita
-analýz bez nich = pravidlo v PLAN-analyz.md). Zdůvodnění výběru: nejnovější a finální
+**2 řádky s duplicitním vzorcem odpovědí** (dohledatelné přes `resp_id`). Zdůvodnění výběru: nejnovější a finální
 verze nástroje, největší n, položková úplnost.
 
 Křížová kontrola provenience: justice položky forms 2023+2024 == historický

@@ -9,7 +9,7 @@ execute: { warning: false, message: false }
 ---
 
 <!--
-  P4 / E3 per analyzy/PLAN-analyz.md. Freezes numbers to ../vystupy/tabulky/07_network_cisla.csv
+  Network psychometrics (chapter 7.4-7.5). Freezes numbers to ../vystupy/tabulky/07_network_cisla.csv
   (separate manifest from 07_cisla.csv, which is owned by 20_psychometrie.qmd).
   Heavy bootstraps/NCT cached to analyzy/cache/*.rds (delete cache to force re-run).
   Run standalone from analyzy/:
@@ -67,7 +67,7 @@ n_red <- tryCatch({
   kr <- uva$keep_remove; if(is.null(kr)) 0L else length(stats::na.omit(kr$remove))
 }, error=function(e) NA_integer_)
 put("uva_n_redundant", ifelse(is.na(n_red), "see printed output", n_red))
-# Pre-registered: redundant pairs are DISCUSSED, never silently removed. All 26 items stay.
+# Redundant pairs are DISCUSSED, never silently removed. All 26 items stay.
 print(uva)
 # freeze the wTO pair table (traceability of the .25+ redundancy values cited in prose)
 uva_txt <- capture.output(print(uva))
