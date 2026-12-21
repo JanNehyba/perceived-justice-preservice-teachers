@@ -22,6 +22,8 @@ dohledatelné ze skriptu + verze dat** (pravidlo CLAUDE.md).
 | 2024 | 333 | 26 finální | 1. os. | spravedlnost | BIDR 19 | 02–04/2024 |
 | 2026 | 164 | 26 finální | 1. os. | spravedlnost | BIDR 19 | 02–04/2026 |
 
+**Čištění vlny 2021 (433 → 346):** publikovaná analýza vychází z 415 odpovědí došlých do 3. 5. 2021 (18 odpovědí přišlo později: 6 v květnu 2021, 12 v únoru a březnu 2022). Z nich bylo vyřazeno 54 respondentů s krajními odpověďmi na lži-škále (nejvyšší stupeň u všech tří kladných položek, nebo nejnižší u všech tří záporných) a 15 respondentů podle poznámky k dotazníku (pole s poznámkou bylo při anonymizaci odstraněno). Přepočet: `analyzy/scripts/cisteni_2021.py`, výstup `vystupy/tabulky/06_cisteni2021_cisla.csv`.
+
 **Celkem dotazníkových odpovědí 2020–2026: 1 815** (375 + 433 + 263 + 247 + 333 + 164; vlna 2021 započtena surovým počtem 433). Jde o počty odpovědí, nikoli unikátních osob.
 
 Škály (potvrzeno autorem 10. 7. 2026): 2020–2022 souhlasová („Silně NEsouhlasím … Silně

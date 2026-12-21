@@ -173,7 +173,7 @@ Pojmy navržené ve zprávách o čitelnosti. Vysvětlení je ve znění, jaké 
 | normalized mutual information (NMI) | normalizovaná vzájemná informace | shoda dvou seskupení (0 = nezávislost, 1 = totožnost); v knize se nevykazuje; výpočet je v doprovodném repozitáři |
 | correlation stability coefficient (CS) | koeficient korelační stability | jakou největší část vzorku lze vynechat, aniž by se pořadí uzlů podle daného ukazatele podstatně změnilo (7.4.1) |
 | item stability | stabilita přiřazení (položek) | jak často položka v bootstrapových výběrech připadne do téže komunity jako v hlavním řešení (7.4.2) |
-| structural consistency | strukturní konzistence | podíl bootstrapových výběrů, v nichž komunita vyšla ve zcela stejném složení (7.4.2) |
+| structural consistency | strukturní konzistence | jak často skupina položek, které v hlavním řešení tvoří jednu komunitu, zůstane v bootstrapových výběrech celá pohromadě (položka přidaná z jiné komunity konzistenci nesnižuje) (7.4.2) |
 | impression management | vytváření dobrého dojmu | název škály podle Preisse a Mačudové (2013); NE „řízení dojmu“ (oprava 17. 12. 2026); záměrná sebeprezentace před druhými; druhá složka sociálně žádoucího odpovídání podle BIDR, v knize neměřena (7.6, 9.4) |
 | configural / metric / scalar / strict model | konfigurální / metrický / skalární / striktní model | tytéž položky sytí tytéž faktory / navíc shodné náboje / navíc shodné intercepty / navíc shodné reziduální rozptyly (8.2.1) |
 | scaled chi-square difference test (Satorra–Bentler) | škálovaný test rozdílu χ² | zjišťuje, zda přidané omezení shodu modelu statisticky významně zhorší; je upraven pro data, která nemají normální rozdělení (8.2.1) |
