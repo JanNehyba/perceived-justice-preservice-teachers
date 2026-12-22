@@ -51,7 +51,7 @@ pal_ega <- c(MUNI_BLUE, PED_ORANGE, MU_GREEN, MU_PURPLE, MU_RED, MU_YELLOW)
 
 # --- Figure 7.1: dvoupanel ---------------------------------------------------
 png(file.path(FIG, paste0("07_network_dvoupanel", SUF, ".png")),
-    width = 3200, height = 1600, res = 300)
+    width = 3200, height = 1600, res = 300, type = "cairo", bg = "white")
 par(mfrow = c(1, 2), family = "Arial")
 qgraph(W, layout = avg_layout, groups = groups_ap, color = unname(PAL),
        labels = 1:26, label.color = BARVA_CISLA[as.integer(groups_ap)], title = T_A, title.cex = 1.1,
@@ -74,7 +74,7 @@ names(nets_w) <- waves
 lay3 <- qgraph::averageLayout(lapply(nets_w, function(n) n$graph))
 
 png(file.path(FIG, paste0("07_network_tripanel", SUF, ".png")),
-    width = 3900, height = 1400, res = 300)
+    width = 3900, height = 1400, res = 300, type = "cairo", bg = "white")
 par(mfrow = c(1, 3), family = "Arial")
 for (w in waves) {
   nn <- sum(d$wave == w)
