@@ -27,11 +27,10 @@ book:
     - 99-references.md
     - 98-abbreviations.md
   appendices:
-    - appendix-A-typology-method.md
-    - appendix-B-vignettes.md
-    - appendix-C-instrument.md
-    - appendix-D-supplementary-tables.md
-    - appendix-E-ethics.md
+    - appendix-A-vignettes.md
+    - appendix-B-instrument.md
+    - appendix-C-supplementary-tables.md
+    - appendix-D-ethics.md
 
 format:
   pdf:

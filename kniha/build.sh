@@ -51,11 +51,10 @@ lang = sys.argv[1]
 src = os.path.join("..", "kapitoly", lang)
 # Přílohy (pořadí písmen podle toku textu, P9 14. 7. 2026).
 appendices = [
-    "appendix-A-typology-method.md",
-    "appendix-B-vignettes.md",
-    "appendix-C-instrument.md",
-    "appendix-D-supplementary-tables.md",
-    "appendix-E-ethics.md",
+    "appendix-A-vignettes.md",
+    "appendix-B-instrument.md",
+    "appendix-C-supplementary-tables.md",
+    "appendix-D-ethics.md",
 ]
 files = [
     "00-front-matter.md",

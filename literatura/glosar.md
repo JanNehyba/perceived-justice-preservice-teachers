@@ -28,7 +28,7 @@ Jednotná česká terminologie knihy a anglické ekvivalenty pro anglický abstr
 | equal opportunity | rovné příležitosti | princip (jen viněty) |
 | chance / lottery | náhoda | princip (jen viněty) |
 | caste / social groups | společenské skupiny; při prvním výskytu „pevně dané společenské skupiny" | princip (jen viněty, Žluté město); administrované znění viněty slovo „kasta" nepoužívá; „kasta" jen u Walzera (kap. 2) (D14) |
-| self-report questionnaire | sebeposuzovací dotazník | NE „sebehodnoticí“ (rozhodnutí autora 17. 12. 2026; název práce Nehyba, 2021a, se nemění); nástroj — proud #1 |
+| self-report questionnaire | sebeposuzovací dotazník | NE „sebehodnoticí“ (rozhodnutí autora 17. 12. 2026; název práce Nehyba, 2021a, se nemění); nástroj, v knize druhý proud (dotazník) |
 | vignette | viněta | metoda proudu vinět (studie 1); „vesnice" jen jméno jednotlivého příběhu (D13); jména přesně podle přílohy B: Modrá osada, Zelená vesnice, městečko Oranžová, Bílá osada, Červená ves, Žluté město (v tabulkách 2.2, 5.1, 5.2 zkráceně barvou); v abstraktu a metodologii vždy „viněty" |
 | item | položka | prvek dotazníku |
 | reverse-coded item | reverzně kódovaná položka | ve finálním datasetu žádná |
@@ -73,7 +73,7 @@ Jednotná česká terminologie knihy a anglické ekvivalenty pro anglický abstr
 | retributive justice | retributivní spravedlnost | trest; mimo rozsah (kap. 2.6) |
 | restorative justice | restorativní spravedlnost | náprava vztahů; mimo rozsah (kap. 2.6) |
 | corrective / rectificatory justice | opravná (korektivní) spravedlnost | u Aristotela „spravedlnost opravná“ (překlad A. Kříže); NE „rektifikační“ (oprava 17. 12. 2026); náprava křivdy; mimo rozsah (kap. 2.6) |
-| interactional justice (interpersonal / informational) | interakční spravedlnost (interpersonální / informační) | mimo rozsah; z organizační tradice |
+| interactional justice (interpersonal / informational) | interakční spravedlnost (interpersonální / informační) | samostatně se neměří, její fasety se řadí k procedurální spravedlnosti (2.2); z organizační tradice |
 | self-deceptive enhancement (BIDR) | sebeklamání (BIDR) | název škály podle Preisse a Mačudové (2013): „škála sebeklamání“; NE „sebeklamné nadhodnocení“ (oprava 17. 12. 2026); subškála BIDR-CZ; validizace (kap. 7.6) |
 | data minimization | minimalizace dat | etický princip (kap. 4.7; vypuštění BIDR položky 18) |
 | phenetic / conceptual dendrogram | dendrogram konceptuální podobnosti; strom podobnosti | explorativní mapa v příloze A (D6); „strom podobnosti" v kap. 4.5; NE „fylogenetika"; není test čtyř principů; čtyři skupiny jsou jedním ze dvou blízkých řešení, **NE** „konceptuální typologie“ (A10) |
@@ -167,7 +167,7 @@ Pojmy navržené ve zprávách o čitelnosti. Vysvětlení je ve znění, jaké 
 | communality | komunalita | podíl rozptylu položky vysvětlený faktory (6.3) |
 | KMO (sampling adequacy) | index KMO (výběrové přiměřenosti) | zda mají položky dost společného rozptylu, aby mělo smysl hledat faktory; v knize se nevykazuje; výpočet je v doprovodném repozitáři |
 | Bartlett's test of sphericity | Bartlettův test | ověřuje, zda spolu položky vůbec korelují; nulová hypotéza sféricity: žádné dvě položky spolu nekorelují; v knize se nevykazuje; výpočet je v doprovodném repozitáři |
-| parallel analysis | paralelní analýza | srovnává data s náhodně generovanými daty a ponechá jen faktory, které vysvětlují víc rozptylu (6.4, 7.3.1) |
+| parallel analysis | paralelní analýza | srovnává data s náhodně generovanými daty a doporučuje ponechat jen faktory, které vysvětlují víc rozptylu (6.4, 7.3.1) |
 | hierarchical omega (ωH) | hierarchická omega | podíl rozptylu celkového skóru připadající na obecný faktor (7.3.2) |
 | adjusted Rand index (ARI) | adjustovaný Randův index | shoda dvou přiřazení korigovaná na náhodnou shodu (1 = úplná shoda, 0 = shoda na úrovni náhody) (7.5, 8.3, příloha A); **NE** „upravený Randův index“ |
 | normalized mutual information (NMI) | normalizovaná vzájemná informace | shoda dvou seskupení (0 = nezávislost, 1 = totožnost); v knize se nevykazuje; výpočet je v doprovodném repozitáři |

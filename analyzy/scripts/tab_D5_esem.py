@@ -1,8 +1,8 @@
-"""Tabulka D.4 (příloha D; do 18. 12. 2026 tabulka D.5, název skriptu zůstává): úplné standardizované náboje ESEM, vlna 2024 a ověřovací kohorta 2026.
+"""Tabulka C.3 (příloha C; do 18. 12. 2026 tabulka D.5, název skriptu zůstává): úplné standardizované náboje ESEM, vlna 2024 a ověřovací kohorta 2026.
 
 Generuje se z vystupy/tabulky/07_esem_loadings_2024.csv a 07_esem_loadings_2026.csv (notebook
 20_psychometrie.qmd, chunk esem-loadings) a z přiřazení faktorů k principům v 07_cisla.csv
-(klíče esem24_factor_map, esem26_factor_map). Vkládá se do kapitoly/cs/appendix-D-supplementary-tables.md
+(klíče esem24_factor_map, esem26_factor_map). Vkládá se do kapitoly/cs/appendix-C-supplementary-tables.md
 mezi značky <!-- tab-D4 start --> a <!-- tab-D4 end -->. Ručně se nepřepisuje (audit A08, 13. 10. 2026).
 
 Užití (z habilitace-1): python analyzy/scripts/tab_D5_esem.py
@@ -14,7 +14,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TAB = ROOT / "vystupy" / "tabulky"
-DST = ROOT / "kapitoly" / "cs" / "appendix-D-supplementary-tables.md"
+DST = ROOT / "kapitoly" / "cs" / "appendix-C-supplementary-tables.md"
 START, END = "<!-- tab-D4 start -->", "<!-- tab-D4 end -->"
 ORDER = ["procedural", "equality", "needs", "merit"]
 SHORT = {"procedural": "Proc.", "equality": "Rovn.", "needs": "Potř.", "merit": "Zásl."}
@@ -55,7 +55,7 @@ head = "| Položka | " + " | ".join(
 # relativní šířky sloupců v sazbě: první sloupec širší (položka, mezititulky principů)
 sep = "|" + "-" * 14 + "|" + ("-" * 7 + ":|") * 8
 lines = [
-    "**Tabulka D.4.** Standardizované náboje ESEM (WLSMV, rotace geomin): konfirmační vlna 2024 "
+    "**Tabulka C.3.** Standardizované náboje ESEM (WLSMV, rotace geomin): konfirmační vlna 2024 "
     "(n = 333) a ověřovací kohorta 2026 (n = 164)",
     "",
     head,

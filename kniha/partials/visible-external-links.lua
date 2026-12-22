@@ -1,8 +1,8 @@
 -- Make every external web link unmistakable in PDF output. Bare URLs are first
 -- converted to real links (important for DOI/URL entries in the bibliography),
 -- then the visible anchor is set in MUNI blue and underlined (the north-east
--- arrow was removed by decision D28, 9 Oct 2026). Internal links and non-PDF
--- output are left unchanged.
+-- arrow was removed by decision D28, 9 Oct 2026). Internal links are blue without
+-- underline. Non-PDF output is left unchanged.
 
 local function is_web_target(target)
   return target:match("^https?://") ~= nil
@@ -67,6 +67,14 @@ local function linkify_bare_url(el)
 end
 
 local function style_web_link(el)
+  if el.target:match("^#") then
+    -- Vnitřní odkaz (kapitola, oddíl, příloha) je modrý, aby bylo vidět, že se dá kliknout.
+    local content = pandoc.List({ pandoc.RawInline("latex", "\\textcolor{MUNIblue}{") })
+    content:extend(el.content)
+    content:insert(pandoc.RawInline("latex", "}"))
+    el.content = content
+    return el
+  end
   if not is_web_target(el.target) then
     return nil
   end

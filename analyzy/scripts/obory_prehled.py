@@ -1,4 +1,4 @@
-"""Tabulka D.3 (příloha D; do 18. 12. 2026 tabulka D.4, názvy výstupů D4_obory* zůstávají): zastoupení studovaných oborů po kohortách.
+"""Tabulka C.2 (příloha C; do 18. 12. 2026 tabulka D.4, názvy výstupů D4_obory* zůstávají): zastoupení studovaných oborů po kohortách.
 
 Rozhodnutí autora 10. 10. 2026 (připomínky B5-170 a B5-171): popis vzorků v oddílu 4.2
 („převážně studentů předmětových (aprobačních) oborů“) doložit tabulkou zastoupení
@@ -272,7 +272,7 @@ def main() -> None:
     wide = tab.pivot(index="radek", columns="vlna", values="bunka").reindex(
         index=SKUPINY_PORADI + [R_CELKEM, R_CHYBI, R_DRUHY], columns=[POPISKY[w] for w in VLNY])
     print(wide.to_string())
-    print("\nMarkdown (Tabulka D.3):")
+    print("\nMarkdown (Tabulka C.2):")
     print("| Skupina oborů (první obor) | Viněty 2019 | " + " | ".join(dot) + " |")
     print("|" + "-" * 23 + "|" + "|".join(["-" * 10 + ":"] * len(VLNY)) + "|")
     for idx, row in wide.iterrows():

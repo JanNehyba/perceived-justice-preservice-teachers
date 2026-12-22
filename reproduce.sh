@@ -19,7 +19,7 @@ for nb in analyzy/notebooks/10_vinety.qmd analyzy/notebooks/20_psychometrie.qmd 
 done
 
 echo "── doplňkové skripty (reliabilita skórů subškál, stabilita paralelní analýzy 2021)"
-(cd analyzy && Rscript scripts/reliabilita_kompozit.R && Rscript scripts/parallel2021_stabilita.R) || \
+(cd analyzy && Rscript scripts/reliabilita_kompozit.R && Rscript scripts/alfa_kohorty.R && Rscript scripts/parallel2021_stabilita.R) || \
   echo "   (přeskočeno: doplňkový skript selhal)"
 
 echo "── figury knihy (z manifestů)"

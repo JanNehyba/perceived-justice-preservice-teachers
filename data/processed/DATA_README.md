@@ -6,6 +6,7 @@ dohledatelné ze skriptu + verze dat** (pravidlo CLAUDE.md).
 
 > ⚠️ Dva oddělené empirické proudy — nesměšovat: **#1 dotazník** (26 položek,
 > 4 principy) a **#2 viněty „vesnice"** (6 vesnic, 6 principů).
+> Čísla #1 a #2 jsou pracovní označení souborů; kniha čísluje proudy obráceně (první viněty, druhý dotazník).
 
 ---
 

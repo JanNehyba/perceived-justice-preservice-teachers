@@ -76,11 +76,11 @@ for p in files:
     texts[p] = (raw, nl, out)
 
 # --- 2. textové odkazy -> hypertext
-WORD_APP = r"(?:[Pp]říloh(?:a|y|e|u|ou|ách|ám))"
+WORD_APP = r"(?:[Pp]říl(?:oh(?:a|y|e|u|ou|ách|ám)|oze))"  # i „v příloze B“ (22. 12. 2026)
 WORD_SEC = r"(?:oddíl(?:u|e|ech|ům|y|ů)?|pododdíl(?:u|e)?)"
 WORD_KAP = r"(?:[Kk]apitol(?:a|y|e|u|ou|ách|ám)|kap\.)"
 NUM = r"\d+(?:\.\d+)*"
-RX_APP = re.compile(rf"\b({WORD_APP}) ([A-E])\b(?![.\d])")
+RX_APP = re.compile(rf"\b({WORD_APP}) ([A-E])\b(?!\.?\d)")
 RX_APP_SEC = re.compile(rf"\b({WORD_APP}|{WORD_SEC}) ([A-E](?:\.\d+)+)\b")
 RX_SEC = re.compile(rf"\b({WORD_SEC}|{WORD_KAP}) ({NUM})(?:–(\d+(?:\.\d+)*))?\b")
 LINK = re.compile(r"\[[^\]]*\]\([^)]*\)")
@@ -153,6 +153,8 @@ for p, (raw, nl, out) in texts.items():
             if tid not in targets:
                 missing.append(f"{p.name}: odkaz na neexistující #{tid} („{label}“)")
                 return m.group(0)
+            if re.match(r"(?i)tabul|obráz", label):  # číslo tabulky a obrázku se neodvozuje z oddílu
+                return m.group(0)
             num = targets[tid]
             label2 = re.sub(r"(\s)([A-E](?:\.\d+)*|\d+(?:\.\d+)*)(–\d+(?:\.\d+)*)?$",
                             lambda k: k.group(1) + num + (k.group(3) or ""), label)
@@ -160,14 +162,18 @@ for p, (raw, nl, out) in texts.items():
         fixed.append(re.sub(r"\[([^\]]+)\]\(#(sec-[\w-]+)\)", relabel, line))
     new_raw = nl.join(fixed)
     in_c = False
-    for n, line in enumerate(fixed, 1):
+    # bez --apply se hlásí soubor tak, jak je; dřív se tu četla už opravená podoba, a proto
+    # kontrola hlásila vždy nulu (odhaleno 22. 12. 2026 na popisku tabulky 5.1)
+    for n, line in enumerate(fixed if args.apply else out, 1):
+        if re.match(r"^#{2,4} (?:Literatura|Kontrolní seznam)", line):
+            break
         if in_c or line.lstrip().startswith("<!--"):
             in_c = "-->" not in line
             continue
         if line.lstrip().startswith(">") or re.match(r"^#{1,4} ", line):
             continue
         spans = protect(line)
-        for rx in (RX_APP, RX_SEC):
+        for rx in (RX_APP_SEC, RX_APP, RX_SEC):
             for m in rx.finditer(line):
                 if not inside(m.start(), spans):
                     plain.append(f"{p.name}:{n}: {m.group(0)}")
@@ -180,4 +186,20 @@ for x in missing:
     print("  VISÍ:", x)
 for x in plain[:40]:
     print("  bez odkazu:", x)
-sys.exit(1 if missing else 0)
+# --- tabulky a obrázky: každá zmínka v textu musí mít popisek s týmž číslem (22. 12. 2026)
+bez_popisku = []
+_popisky, _zminky = {"t": set(), "o": set()}, []
+for p in files:
+    t = re.sub(r"<!--.*?-->", "", p.read_text(encoding="utf-8"), flags=re.S)
+    t = re.split(r"\n#{1,4} [^\n]*(?:Kontrolní seznam|Literatura \()", t)[0]
+    t = "\n".join(x for x in t.split("\n") if not x.startswith(">"))
+    _popisky["t"] |= set(re.findall(r"\*\*Tabulka ([A-F\d]+\.\d+)", t))
+    _popisky["o"] |= set(re.findall(r"\*Obrázek ([A-F\d]+\.\d+)", t))
+    for m in re.finditer(r"\b([Tt]abul|[Oo]bráz)\w*\s+([A-F\d]+\.\d+)", t):
+        _zminky.append((p.name, m.group(0), "t" if m.group(1).lower() == "tabul" else "o", m.group(2)))
+for f, z, druh, c in _zminky:
+    if c not in _popisky[druh]:
+        bez_popisku.append(f"{f}: {z}")
+for x in bez_popisku:
+    print("  CHYBÍ POPISEK:", x)
+sys.exit(1 if missing or bez_popisku or (plain and not args.apply) else 0)

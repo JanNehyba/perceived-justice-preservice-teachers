@@ -1,6 +1,6 @@
-"""Tabulka C.1 (příloha C): převodní tabulka položek finálního nástroje a dřívějších verzí.
+"""Tabulka B.1 (příloha B): převodní tabulka položek finálního nástroje a dřívějších verzí.
 
-Generuje se z data/processed/item_map_full.csv a vkládá do kapitoly/cs/appendix-C-instrument.md
+Generuje se z data/processed/item_map_full.csv a vkládá do kapitoly/cs/appendix-B-instrument.md
 mezi značky <!-- tab-C1 start --> a <!-- tab-C1 end -->. Ručně se nepřepisuje (B6-224, revize
 8. 10. 2026). Čísla položek dřívějších verzí jsou čísla v daném dotazníku; znění všech verzí je
 v souboru item_map_full.csv v doprovodném repozitáři.
@@ -14,7 +14,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "data" / "processed" / "item_map_full.csv"
-DST = ROOT / "kapitoly" / "cs" / "appendix-C-instrument.md"
+DST = ROOT / "kapitoly" / "cs" / "appendix-B-instrument.md"
 START, END = "<!-- tab-C1 start -->", "<!-- tab-C1 end -->"
 
 
@@ -37,7 +37,7 @@ def mark(idv, match):
 
 rows = list(csv.DictReader(SRC.open(encoding="utf-8")))
 lines = [
-    "**Tabulka C.1.** Převodní tabulka položek finálního nástroje (verze 5, 2023–2026) a dřívějších verzí.",
+    "**Tabulka B.1.** Převodní tabulka položek finálního nástroje (verze 5, 2023–2026) a dřívějších verzí.",
     "",
     "| Č. | Princip | Verze 4 (2022) | Verze 3 (2021) | Pilotní 2 (2020) | Pilotní 1 (2019) |",
     "|----:|------------------|--------------|----------|----------|----------|",
@@ -51,7 +51,7 @@ lines += [
     "*Poznámka.* Č. = číslo finální položky. Verze 4: „shodná“ = stejné znění jako ve finální verzi. Verze 3 a pilotní verze: číslo položky v daném dotazníku (u verze 3 v zásobníku 36 položek). „–“ = položka nemá v dané verzi protějšek. Hvězdička = párování, které bylo podle textové "
     "podobnosti nejisté a autor je posoudil jako tutéž položku v odlišném rámci (dvě z nich se obsahově "
     "posunuly, viz [oddíl 8.4](#sec-8-4)). Ostatní párování mají vysokou textovou podobnost. "
-    "*Zdroj:* vlastní zpracování; znění všech verzí v doprovodném repozitáři (Nehyba, 2026b; "
+    "*Zdroj:* vlastní zpracování; [znění všech verzí](https://github.com/JanNehyba/perceived-justice-preservice-teachers/blob/main/data/processed/item_map_full.csv) v doprovodném repozitáři (Nehyba, 2026; "
     "[převodní tabulka položek](https://github.com/JanNehyba/perceived-justice-preservice-teachers/blob/main/data/processed/item_map_full.csv)).",
 ]
 block = START + "\n" + "\n".join(lines) + "\n" + END

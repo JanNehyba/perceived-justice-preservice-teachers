@@ -9,10 +9,10 @@ tři cesty podle toho, kolik techniky chcete.
 ## Cesta 1: bez instalace čehokoli (2 minuty)
 
 1. Otevřete složku `vystupy/tabulky/` a v ní zdrojovou tabulku čísel kapitoly,
-   která vás zajímá: `05_cisla.csv` a `05_typologie_resp_cisla.csv` (viněty, kap. 5; `05_typologie_resp_*` patří k doplňkovému hledání typů respondentů, které kniha podrobně nevykazuje, viz oddíl 4.6), `06_cisla.csv` (vývoj nástroje,
+   která vás zajímá: `05_cisla.csv` a `05_typologie_resp_cisla.csv` (viněty, kap. 5; `05_typologie_resp_*` patří k doplňkovému hledání typů respondentů, které v knize není), `06_cisla.csv` (vývoj nástroje,
    kap. 6), `07_cisla.csv`, `07_network_cisla.csv` a `07_reliabilita_kompozit_cisla.csv`
    (struktura, sítě a reliabilita skórů subškál, kap. 7),
-   `08_cisla.csv` (mezikohortní stabilita, kap. 8), `E5_typologie_cisla.csv`
+   `08_cisla.csv` a `08_alfa_kohorty.csv` (mezikohortní stabilita a přesnost subškál, kap. 8), `E5_typologie_cisla.csv`
    (typologie). Je to obyčejná tabulka „název metriky, hodnota"; otevře ji
    jakýkoli tabulkový editor nebo prohlížeč.
 2. Najděte v tabulce číslo, které vás v knize zajímá, a ověřte shodu. Při
@@ -37,7 +37,7 @@ tři cesty podle toho, kolik techniky chcete.
    - `20_psychometrie.qmd` (Studie 2–3, kap. 6–7): reliabilita, faktorová analýza;
    - `30_network.qmd` (Studie 3, kap. 7): síťové modely a jejich stabilita;
    - `40_crosswave.qmd` (Studie 4, kap. 8): třístupňové srovnání kohort;
-   - `50_typology.qmd` (příloha o typologii): typologie a validační pilot.
+   - `50_typology.qmd`: doplňková typologie pojmů a validační pilot, v knize nejsou.
 
 Poznámka: v logu RStudia se mohou objevit hlášky „checkSpelling / iconv" nad
 českými slovy. Jsou neškodné (kontrola pravopisu neumí diakritiku) a na výpočty
