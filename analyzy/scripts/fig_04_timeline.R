@@ -54,7 +54,7 @@ TXT <- list(
       sprintf("2023\nn = %s\nfinální\nnástroj", N$y2023),
       sprintf("2024\nn = %s\nfinální\nnástroj", N$y2024),
       sprintf("2026\nn = %s\nfinální\nnástroj", N$y2026)),
-    bands = c("STUPEŇ 3\njen konfigurální\nsrovnání", "STUPEŇ 2\njen struktura",
+    bands = c("STUPEŇ 3\njen doplňkové\nsrovnání", "STUPEŇ 2\njen struktura",
               "STUPEŇ 1\ntest invariance + latentní průměry"),
     boundary = "HRANICE SROVNATELNOSTI:  stupnice se změnila ze souhlasu na spravedlnost",
     vign = sprintf("Viněty šesti vesnic\njaro 2019, n = %s", N$vinety),
