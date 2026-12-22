@@ -37,6 +37,8 @@ MAP <- list(c(1,2,6,7,8,23,24,26), c(3,10,14,15,16,22),
 names(MAP) <- GRP
 apriori <- integer(26); for (k in seq_along(MAP)) apriori[MAP[[k]]] <- k
 groups_ap <- factor(names(MAP)[apriori], levels = names(MAP))
+# Čísla v tmavých uzlech (modrá, fialová) bíle, aby se dala přečíst.
+BARVA_CISLA <- c("white", "black", "black", "white")
 
 net <- estimateNetwork(X, default = "EBICglasso", corMethod = "cor_auto", tuning = 0.5)
 W <- net$graph
@@ -52,12 +54,12 @@ png(file.path(FIG, paste0("07_network_dvoupanel", SUF, ".png")),
     width = 3200, height = 1600, res = 300)
 par(mfrow = c(1, 2), family = "Arial")
 qgraph(W, layout = avg_layout, groups = groups_ap, color = unname(PAL),
-       labels = 1:26, title = T_A, title.cex = 1.1,
+       labels = 1:26, label.color = BARVA_CISLA[as.integer(groups_ap)], title = T_A, title.cex = 1.1,
        legend.cex = .38, vsize = 6, border.width = 1.5, border.color = "white",
        edge.color = NULL, posCol = "#5A5AE8", negCol = MU_RED)
 qgraph(W, layout = avg_layout, groups = groups_ega,
        color = pal_ega[seq_len(nlevels(groups_ega))],
-       labels = 1:26, title = T_B, title.cex = 1.1,
+       labels = 1:26, label.color = BARVA_CISLA[as.integer(groups_ega)], title = T_B, title.cex = 1.1,
        legend.cex = .38, vsize = 6, border.width = 1.5, border.color = "white",
        posCol = "#5A5AE8", negCol = MU_RED)
 dev.off()
@@ -77,7 +79,7 @@ par(mfrow = c(1, 3), family = "Arial")
 for (w in waves) {
   nn <- sum(d$wave == w)
   qgraph(nets_w[[w]]$graph, layout = lay3, groups = groups_ap,
-         color = unname(PAL), labels = 1:26,
+         color = unname(PAL), labels = 1:26, label.color = BARVA_CISLA[as.integer(groups_ap)],
          title = paste0(w, "  (n = ", nn, ")"), title.cex = 1.3,
          legend = (w == waves[length(waves)]), legend.cex = .38,
          vsize = 6.5, border.width = 1.5, border.color = "white",

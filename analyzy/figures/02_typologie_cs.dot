@@ -28,7 +28,7 @@ digraph typology {
   IN  [label="Informační"];
   RET [label="Retributivní"];
   RES [label="Restorativní"];
-  COR [label="Korektivní /\nkompenzační"];
+  COR [label="Opravná\n(korektivní)"];
 
   ROOT -> DIST;
   ROOT -> PROC;
