@@ -1,4 +1,4 @@
-"""Tabulka B.1 (příloha B): převodní tabulka položek finálního nástroje a dřívějších verzí.
+"""Tabulka B.2 (příloha B): převodní tabulka položek finálního nástroje a dřívějších verzí.
 
 Generuje se z data/processed/item_map_full.csv a vkládá do kapitoly/cs/appendix-B-instrument.md
 mezi značky <!-- tab-C1 start --> a <!-- tab-C1 end -->. Ručně se nepřepisuje (B6-224, revize
@@ -37,7 +37,9 @@ def mark(idv, match):
 
 rows = list(csv.DictReader(SRC.open(encoding="utf-8")))
 lines = [
-    "**Tabulka B.1.** Převodní tabulka položek finálního nástroje (verze 5, 2023–2026) a dřívějších verzí.",
+    "\\footnotesize",
+    "",
+    "**Tabulka B.2.** Položky finálního dotazníku a jejich protějšky v dřívějších verzích.",
     "",
     "| Č. | Princip | Verze 4 (2022) | Verze 3 (2021) | Pilotní 2 (2020) | Pilotní 1 (2019) |",
     "|----:|------------------|--------------|----------|----------|----------|",
@@ -48,11 +50,9 @@ for r in rows:
                  f"{mark(r['id_2020B'], r['match_2020B'])} | {mark(r['id_2019A'], r['match_2019A'])} |")
 lines += [
     "",
-    "*Poznámka.* Č. = číslo finální položky. Verze 4: „shodná“ = stejné znění jako ve finální verzi. Verze 3 a pilotní verze: číslo položky v daném dotazníku (u verze 3 v zásobníku 36 položek). „–“ = položka nemá v dané verzi protějšek. Hvězdička = párování, které bylo podle textové "
-    "podobnosti nejisté a autor je posoudil jako tutéž položku v odlišném rámci (dvě z nich se obsahově "
-    "posunuly, viz [oddíl 8.4](#sec-8-4)). Ostatní párování mají vysokou textovou podobnost. "
-    "*Zdroj:* vlastní zpracování; [znění všech verzí](https://github.com/JanNehyba/perceived-justice-preservice-teachers/blob/main/data/processed/item_map_full.csv) v doprovodném repozitáři (Nehyba, 2026; "
-    "[převodní tabulka položek](https://github.com/JanNehyba/perceived-justice-preservice-teachers/blob/main/data/processed/item_map_full.csv)).",
+    "\\normalsize",
+    "",
+    '*Poznámka.* Č. = číslo finální položky. Verze 4: „shodná“ = stejné znění jako ve finální verzi. Verze 3 a pilotní verze: číslo položky v daném dotazníku (u verze 3 ve výchozím souboru 36 položek). V publikované 26položkové verzi z roku 2021 i ve verzi 4 z roku 2022 mají finální položky 16 a 17 obrácená čísla (17 a 16; [oddíl C.6](#sec-c-6)). „–“ = položka nemá v dané verzi protějšek. Hvězdička = párování, které bylo podle textové podobnosti nejisté a autor je posoudil jako tutéž položku v odlišném rámci (dvě z nich, u položek 15 a 17, se obsahově posunuly). Ostatní párování mají vysokou textovou podobnost.',
 ]
 block = START + "\n" + "\n".join(lines) + "\n" + END
 

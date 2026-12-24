@@ -6,6 +6,35 @@ notebook nad verzovaným řezem anonymizovaných dat. Tento repozitář obsahuje
 co potřebujete k ověření, že čísla v knize odpovídají výstupům analýz. Nabízíme
 tři cesty podle toho, kolik techniky chcete.
 
+## Která tabulka a obrázek knihy je v kterém souboru
+
+Tabulky s čísly leží ve `vystupy/tabulky/`, kód obrázků v `analyzy/scripts/`.
+
+| V knize | Přesná čísla | Kód obrázku |
+|---|---|---|
+| tabulka 1.1, obrázek 4.1 | `05_cisla.csv`, `06_cisla.csv`, `07_cisla.csv`, `08_cisla.csv` (velikosti vzorků) | `fig_04_timeline.R` |
+| tabulka 5.2 | `05_vinety_deskriptiva.csv` | |
+| obrázek 5.1 | `data/processed/vinety_final.csv` | `fig_05_vinety.R` |
+| obrázek 7.1, tabulka B.1 | `04_polozky_prumery.csv` | `fig_07_prumery.R` |
+| tabulka 7.1 | `07_cfa_modelfit.csv` | |
+| obrázek 7.2 | `07_network_cisla.csv`, `07_network_crosstab_apriori_ega.csv` | `fig_07_networks.R` |
+| tabulka 8.1 | `08_tier1_invariance.csv` | |
+| tabulka 8.2 | `08_prumery_kohorty.csv` | |
+| tabulka 8.3 | `08_tier2_congruence.csv`, `08_tier2_ega_membership.csv` | |
+| tabulka 8.4 | `08_alfa_kohorty.csv` | |
+| tabulka B.2 | `data/processed/item_map_full.csv` | |
+| tabulka C.1 | `07_efa2023_loadings.csv` | |
+| tabulka C.2 | `D4_obory.csv` | |
+| tabulka C.3 | `07_esem_loadings_2024.csv`, `07_esem_loadings_2026.csv` | |
+| tabulka C.4 | `05_vinety_posthoc.csv` | |
+| tabulka C.5 | `07_factor_correlations_4F.csv`, `07_factor_correlations_ESEM.csv` | |
+| tabulka C.6 | `08_omega_trajectory.csv`, sloučený vzorek `07_cisla.csv` | |
+| tabulka C.7 | `08_tier1_latent_means.csv` | |
+| obrázek C.1 | `data/processed/justice_final.csv` | `fig_07_networks.R` |
+
+Obrázky 2.1 a 6.1 jsou schémata (`analyzy/figures/02_typologie_cs.dot` a
+`06_evoluce_nastroje_cs.dot`), ne výpočty.
+
 ## Cesta 1: bez instalace čehokoli (2 minuty)
 
 1. Otevřete složku `vystupy/tabulky/` a v ní zdrojovou tabulku čísel kapitoly,

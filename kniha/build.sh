@@ -103,6 +103,29 @@ comment_checklist_re = re.compile(
     re.I | re.S,
 )
 
+# Popisky podle APA 7 (Figure setup, Table setup): číslo tučně a pod ním název kurzívou NAD obrázkem i tabulkou,
+# vysvětlivky v poznámce pod nimi. Kapitoly je mají v úsporném zápisu
+# „![*Obrázek 7.3.* Název. *Poznámka.* Text.](cesta)“ a „**Tabulka 7.2.** Název.“, tady se rozloží.
+obrazek_re = re.compile(r"!\[\*Obrázek ([\w.]+?)\.\*\s+(.*?)\]\((\.\./vystupy/[^)\s]+)\)(?:\{([^}]*)\})?", re.S)
+tabulka_re = re.compile(r"^\*\*Tabulka ([\w.]+?)\.\*\*[ \t]+(.+?)(?=\n\s*\n)", re.S | re.M)
+
+def nazev_bez_tecky(t):
+    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    return re.sub(r"\s+", " ", t).strip().rstrip(".")
+
+def obrazek_apa(m):
+    cislo, popis, cesta, atributy = m.groups()
+    nazev, _, poznamka = popis.partition("*Poznámka.*")
+    nazev = nazev_bez_tecky(nazev)
+    alt = nazev.replace('"', "'")
+    casti = ["```{=latex}\n\\begin{figure}[htbp]\\raggedright\\setlength{\\parskip}{0.4\\baselineskip}\n```",
+             f"**Obrázek {cislo}**", f"*{nazev}*",
+             f'![]({cesta}){{{(atributy + " ") if atributy else ""}alt="{alt}"}}']
+    if poznamka.strip():
+        casti += ["```{=latex}\n\\small\n```", "*Poznámka.* " + poznamka.strip()]
+    casti.append("```{=latex}\n\\end{figure}\n```")
+    return "\n\n".join(casti)
+
 for filename in files:
     path = os.path.join(src, filename)
     with open(path, encoding="utf-8") as handle:
@@ -127,6 +150,15 @@ for filename in files:
     # Paths are authored relative to kapitoly/cs; staged files sit in kniha/.
     text = text.replace("](" + "../../vystupy/", "](" + "../vystupy/")
     text = text.replace("](" + "vystupy/", "](" + "../vystupy/")
+
+    # poznámky pod tabulkami: všude stejná velikost jako pod obrázky
+    text = re.sub(r"(?ms)^\*Poznámka\.\*.*?(?=\n\s*\n|\Z)",
+                  lambda m: "```{=latex}\n\\nopagebreak\\begingroup\\small\\setstretch{1.15}\\interlinepenalty=10000\n```\n\n" + m.group(0).rstrip()
+                  + "\n\n```{=latex}\n\\par\\endgroup\n```", text)
+    text = obrazek_re.sub(obrazek_apa, text)
+    text = tabulka_re.sub(lambda m: f"**Tabulka {m.group(1)}**\n\n*{nazev_bez_tecky(m.group(2))}*", text)
+    # menší písmo až za popiskem tabulky, ne před ním
+    text = re.sub(r"\\footnotesize\s*\n\s*\n(\*\*Tabulka [\w.]+\*\*\n\n\*[^\n]+\*)\n", r"\1\n\n\\footnotesize\n", text)
 
     output = "index.md" if filename == "00-front-matter.md" else filename
     with open(output, "w", encoding="utf-8") as handle:

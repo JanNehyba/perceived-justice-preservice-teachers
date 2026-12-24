@@ -15,7 +15,7 @@ for base in 02_typologie 06_evoluce_nastroje; do
   echo "rendered $base -> $OUT/$base.{png,pdf}"
   # česká varianta (_cs.dot -> *-cs.png/pdf) pro CZ knihu
   if [ -f "$HERE/${base}_cs.dot" ]; then
-    dot -Tpng -Gdpi=200 "$HERE/${base}_cs.dot" -o "$OUT/$base-cs.png"
+    dot -Tpng -Gdpi=300 "$HERE/${base}_cs.dot" -o "$OUT/$base-cs.png"
     dot -Tpdf            "$HERE/${base}_cs.dot" -o "$OUT/$base-cs.pdf"
     echo "rendered ${base}_cs -> $OUT/$base-cs.{png,pdf}"
   fi
@@ -23,7 +23,7 @@ done
 
 # Rscript se spouští z analyzy/ (kořen renv, kde leží .Rprofile) — z scripts/ by se
 # renv knihovna neaktivovala (bootnet/dendextend by chyběly).
-for rs in fig_04_timeline.R fig_05_vinety.R fig_07_networks.R fig_E5_trees.R; do
+for rs in fig_04_timeline.R fig_05_vinety.R fig_07_prumery.R fig_07_networks.R fig_E5_trees.R; do
   if [ -f "$SCR/$rs" ]; then
     (cd "$SCR/.." && Rscript "scripts/$rs") && echo "rendered $rs"
     # česká varianta figur (skripty berou volitelný argument jazyka)

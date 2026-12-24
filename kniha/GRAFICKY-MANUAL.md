@@ -36,13 +36,25 @@ výplň `#FFD9B8`) · Tier 3 `#B8B8B8`/`#EFEFEF` · hranice škály: svislá če
 
 - **Figury (osy, popisky, legendy): Arial/Helvetica** — MUNI brand font je verzálkový
   display font, pro datové popisky je nečitelný; patří JEN na titulku knihy (tam se používá).
-- Základní velikost 12 pt (ggplot `base_size = 12`), popisky uzlů Graphviz 11 pt.
-- Žádné nadpisy UVNITŘ obrázku (title/subtitle) — název nese popisek pod figurou
-  (`*Figure X.Y.*`, 1–2 věty, zdroj). Výjimka: písmena panelů (A:, B:).
+- Písmo v obrázku má ve vytištěné knize 8 až 14 bodů (APA 7). Grafy i schémata se kreslí rovnou v šířce sazby
+  14,7 cm (`SIRKA` v `theme_book.R`, `size="5.79,10"` v `.dot`), takže velikost v kódu = velikost v knize.
+- Žádné nadpisy UVNITŘ obrázku (title/subtitle), název nese popisek v knize. Výjimka: názvy částí (A., B.).
+
+## Popisky a tabulky podle APA 7 (Jan 24. 12. 2026, stejně jako v knize B)
+
+- Obrázky i tabulky: číslo tučně, pod ním krátký název kurzívou, obojí NAD obrázkem nebo tabulkou, pod nimi jen
+  „*Poznámka.* …“ (zkratky, co jsou body a pruhy, z čeho se počítá). V kapitolách se píše úsporně
+  `![*Obrázek 7.1.* Název. *Poznámka.* Text.](cesta)` a `**Tabulka 7.1.** Název.`, na podobu APA to rozloží `build.sh`.
+- Kde jsou přesná čísla a kód obrázku, říká `companion/JAK-OVERIT-CISLA.md`, v popiscích odkazy nejsou.
+- Tabulky sází `partials/tabulky-pohromade.lua` (stejný soubor v obou knihách): záhlaví na střed, první sloupec vlevo,
+  ostatní buňky na střed (dlouhý text vlevo), čísla čárkou pod sebou, jen vodorovné linky, celá šířka sazby.
+- Různé ukazatele patří do různých sloupců (*M* a *SD* zvlášť). Statistické značky kurzívou (`pevne-mezery.lua`).
+- Skupiny rozlišuje barva i tvar: procedurální kolečko, rovnost čtverec, potřeby kosočtverec, zásluhy trojúhelník.
+- Poznámka každé tabulky vysvětlí všechny zkratky, které v ní jsou.
 
 ## Formát a kvalita
 
-- PNG 300 dpi + (kde smysluplné) PDF vektor; šířka na celou sazbu ~ 2600–3200 px.
+- PNG 300 dpi a stejnojmenné PDF, do knihy se vkládá PDF (vektor).
 - Bílé pozadí, bez rámu kolem celé figury; mřížka jen vodorovná světlá (`#EFEFEF`).
 - Barevná redundance: skupiny vždy ROZLIŠENÉ I POPISKEM/legendu (čitelnost černobíle
   a pro barvoslepé; modrá×oranžová×zelená×fialová se liší i světlostí).

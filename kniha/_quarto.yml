@@ -36,15 +36,26 @@ format:
     header-includes:
       - |-
         \setlength{\emergencystretch}{3em}
+        \AtBeginDocument{\hyphenation{RMSEA SRMR ESEM WLSMV BIDR PBIS EBICglasso}}
         % Velke figury: neroztahovat stranu vertikalne, kdyz LaTeX odsune float
         % (symptom: obri mezery za nadpisem/mezi odstavci, Underfull \vbox).
         \raggedbottom
         % a povolit floatum sedet vedle textu ochotneji (mene odsouvani):
-        \renewcommand{\topfraction}{0.85}
+        \renewcommand{\topfraction}{0.88}
         \renewcommand{\bottomfraction}{0.6}
         \renewcommand{\textfraction}{0.1}
-        \renewcommand{\floatpagefraction}{0.75}
+        \renewcommand{\floatpagefraction}{0.86}
         \usepackage{needspace}
+        \usepackage{etoolbox}
+        % tabulky podle APA 7: menší řádkování uvnitř řádku, malá mezera mezi řádky, celá šířka sazby
+        \makeatletter
+        \newcommand{\tabulkapismo}{\ifdim\f@size pt<9.5pt\else\small\fi\setstretch{1.12}\setlength{\extrarowheight}{2.5pt}}
+        \makeatother
+        \AtBeginEnvironment{longtable}{\tabulkapismo}
+        \setlength{\LTpre}{5pt}\setlength{\LTpost}{4pt}
+        % popisky obrázků nesou vlastní číslo (Obrázek 5.1) → bez automatického „Obrázek 1:“
+        \usepackage{caption}
+        \captionsetup[figure]{labelformat=empty,labelsep=none,singlelinecheck=false}
         \usepackage{newunicodechar}
         \newunicodechar{→}{\ensuremath{\rightarrow}}
         \newunicodechar{↔}{\ensuremath{\leftrightarrow}}

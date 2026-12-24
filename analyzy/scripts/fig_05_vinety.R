@@ -20,8 +20,8 @@ if (FIG_LANG == "cs") {
   LAB <- c(v_rovnost="Rovnost (modrá)", v_nahoda="Náhoda (bílá)", v_potreby="Potřeby (zelená)",
            v_zasluhy="Zásluhy (oranžová)", v_rovne_prilezitosti="Rovné příležitosti (červená)",
            v_kasty="Společenské skupiny (žlutá)")
-  L_RATING <- "Hodnocení\n(1 = naprosto nespravedlivě,\n7 = naprosto spravedlivě)"
-  L_PCT    <- "Procento respondentů"
+  L_RATING <- "Hodnocení (1 = naprosto nespravedlivě, 7 = naprosto spravedlivě)"
+  L_PCT    <- "Podíl respondentů"
   L_MEAN   <- "Průměrné hodnocení (1–7)"
   L_CLUST  <- "Skupina "
   L_NEED_X <- "Hodnocení vesnice potřeb (1 = naprosto nespravedlivě … 7 = naprosto spravedlivě)"
@@ -32,7 +32,7 @@ if (FIG_LANG == "cs") {
   LAB <- c(v_rovnost="Equality (Blue)", v_nahoda="Chance (White)", v_potreby="Need (Green)",
            v_zasluhy="Merit (Orange)", v_rovne_prilezitosti="Equal opportunity (Red)",
            v_kasty="Caste (Yellow)")
-  L_RATING <- "Rating\n(1 = completely unjust,\n7 = completely just)"
+  L_RATING <- "Rating (1 = completely unjust, 7 = completely just)"
   L_PCT    <- "Percentage of respondents"
   L_MEAN   <- "Mean rating (1–7)"
   L_CLUST  <- "Cluster "
@@ -45,7 +45,7 @@ if (FIG_LANG == "cs") {
 d <- read.csv(file.path(ROOT, "data", "processed", "vinety_final.csv"))
 ord <- names(sort(sapply(d[V], mean, na.rm = TRUE), decreasing = TRUE))  # dle průměru
 
-# --- Figure 5.1: likert stacked ---------------------------------------------
+# --- Obrázek 5.1: rozložení odpovědí -----------------------------------------
 likert_df <- d %>%
   select(all_of(V)) %>%
   pivot_longer(everything(), names_to = "var", values_to = "score") %>%
@@ -55,16 +55,21 @@ likert_df <- d %>%
   mutate(principle = factor(LAB[var], levels = rev(LAB[ord])),
          score = factor(score, levels = 1:7))
 
-p1 <- ggplot(likert_df, aes(principle, pct, fill = score)) +
-  geom_col(width = 0.7, color = "white", linewidth = .2) +
-  coord_flip() +
-  scale_fill_manual(values = BOOK_DIVERGING7, name = L_RATING) +
-  labs(x = NULL, y = L_PCT) +
+# stupeň 1 (naprosto nespravedlivě) vlevo, 7 (naprosto spravedlivě) vpravo, stejně jako v legendě;
+# podíl je napsaný v každém dílku širším než 5 %
+likert_df$popis <- ifelse(likert_df$pct >= 5, sprintf("%.0f", likert_df$pct), "")
+p1 <- ggplot(likert_df, aes(pct, principle, fill = score)) +
+  geom_col(width = 0.72, color = "white", linewidth = .3, position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = popis, colour = score), position = position_stack(vjust = .5, reverse = TRUE), size = BOD(8)) +
+  scale_fill_manual(values = BOOK_DIVERGING7, name = L_RATING, guide = guide_legend(nrow = 1, title.position = "top", title.hjust = .5, label.position = "bottom", keywidth = unit(24, "pt"), keyheight = unit(9, "pt"))) +
+  scale_colour_manual(values = c(rep("black", 5), "white", "white"), guide = "none") +
+  scale_x_continuous(expand = expansion(mult = c(0, .02)), breaks = seq(0, 100, 25), labels = function(x) paste0(x, " %")) +
+  labs(y = NULL, x = L_PCT) +
   theme_book() +
   theme(panel.grid.major.y = element_blank(),
         panel.grid.major.x = element_line(color = GREY_FILL),
-        legend.position = "right")
-save_book_fig(file.path(FIG, paste0("05_vinety_likert", SUF, ".png")), p1, width = 9, height = 4.6)
+        axis.text.y = element_text(size = 9), plot.margin = margin(2, 16, 2, 2), legend.position = "top", legend.spacing.x = unit(0, "pt"))
+save_book_fig(file.path(FIG, paste0("05_vinety_likert", SUF, ".png")), p1, height = 3.3)
 
 # Figury 5.2 (klastrové profily) a 5.3 (osa přijetí potřeb) byly 9. 10. 2026 z knihy odstraněny:
 # zobrazovaly dvouskupinové řešení, které z dat a kódu nelze reprodukovat (viz 10_vinety.qmd, oddíl 6).

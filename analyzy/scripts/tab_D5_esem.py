@@ -36,8 +36,8 @@ def factor_map(spec):
 
 
 def fmt(v, primary):
-    s = f"{float(v):.2f}".replace(".", ",")
-    if s == "-0,00":
+    s = f"{float(v):.2f}".replace(".", ",").replace("-", "−")
+    if s == "−0,00":
         s = "0,00"
     return f"**{s}**" if primary else s
 
@@ -55,8 +55,8 @@ head = "| Položka | " + " | ".join(
 # relativní šířky sloupců v sazbě: první sloupec širší (položka, mezititulky principů)
 sep = "|" + "-" * 14 + "|" + ("-" * 7 + ":|") * 8
 lines = [
-    "**Tabulka C.3.** Standardizované náboje ESEM (WLSMV, rotace geomin): konfirmační vlna 2024 "
-    "(n = 333) a ověřovací kohorta 2026 (n = 164)",
+    "",
+    "**Tabulka C.3.** Standardizované náboje ESEM, vlny 2024 a 2026.",
     "",
     head,
     sep,
@@ -73,12 +73,11 @@ for it in items:
         rows, fm = waves[w]
         for p in ORDER:
             cells.append(fmt(rows[it][fm[p]], p == pr))
-    lines.append(f"| {it} | " + " | ".join(cells) + " |")
+    lines.append(f"| {int(it[5:])} | " + " | ".join(cells) + " |")
 lines += [
     "",
-    "*Poznámka.* Faktory jsou přiřazeny k principům podle Tuckerovy kongruence sloupce nábojů "
-    "s apriorním vzorem; položky jsou seskupeny podle apriorního principu a tučně je náboj na faktoru "
-    "tohoto principu. "
+    "*Poznámka.* ESEM = explorativní strukturní modelování. Vlna 2024: n = 333, vlna 2026: n = 164. Odhad metodou WLSMV, rotace geomin. "
+    "Položky jsou seskupeny podle principů a tučně je náboj na faktoru vlastního principu. "
     "Proc. = procedurální spravedlnost, Rovn. = rovnost, Potř. = potřeby, Zásl. = zásluhy.",
 ]
 
