@@ -23,7 +23,7 @@ suppressPackageStartupMessages({
   library(mclust); library(igraph); library(lavaan)
 })
 set.seed(744)
-NCORES <- max(2, parallel::detectCores() - 2)
+NCORES <- 2   # dva procesy; na serveru s mnoha jádry by jich víc zaplnilo paměť (Binder má 2 GB)
 
 find_root <- function() {
   for (p in c(".","..","../..","../../..")) if (dir.exists(file.path(p,"data/processed"))) return(normalizePath(p))

@@ -8,6 +8,8 @@ Repository: <https://github.com/JanNehyba/perceived-justice-preservice-teachers>
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/JanNehyba/perceived-justice-preservice-teachers/HEAD?urlpath=rstudio)
 
+The first launch takes about 15 minutes.
+
 > **Work in progress.** This repository and the included monograph PDFs are being updated while the monograph is finalized. They are not a formal archival release.
 
 ## What is here
@@ -27,7 +29,7 @@ Raw data (contains or derives from identifiers), source questionnaire exports, t
 ## Verify the book's numbers (three ways)
 Every hard number in the book is anchored to a **number manifest** (`vystupy/tabulky/<chapter>_cisla.csv`) produced by an analysis notebook. A plain-language Czech guide is in [`JAK-OVERIT-CISLA.md`](JAK-OVERIT-CISLA.md).
 1. **No install (2 min).** Open the manifest CSV for a chapter and look up the number from the book. When the book is built, every hard number in its text is automatically searched for in the output tables in `vystupy/tabulky/`; the build fails if a number is missing.
-2. **In the browser (Binder, ~15 min first run).** Click the Binder badge above; RStudio opens in your browser with nothing installed locally. Render a notebook in `analyzy/notebooks/` and compare with the book. The environment uses R 4.5 with a CRAN snapshot of 10 July 2026, i.e. the package versions recorded in `renv.lock`; on 9 October 2026 all five notebooks rendered in it (the network notebook 30 takes about 40 minutes), and the frozen outputs of notebooks 20, 40 and 50 were last computed in it on 13 October 2026. Parallel analysis runs serially so that the fixed seed gives the same result on every run.
+2. **In the browser (Binder).** Click the Binder badge above and render a notebook in `analyzy/notebooks/`. The first launch takes about 15 minutes. The environment uses R 4.5 with the package versions of `renv.lock` (CRAN snapshot of 10 July 2026); all five notebooks were last run in it on 24 December 2026.
 3. **Locally.** `./reproduce.sh` restores the R environment (`renv`), renders the notebooks, regenerates figures, and runs the gates.
 
 ## Reproduce

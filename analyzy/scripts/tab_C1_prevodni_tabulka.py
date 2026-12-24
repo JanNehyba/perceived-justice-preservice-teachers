@@ -52,7 +52,7 @@ lines += [
     "",
     "\\normalsize",
     "",
-    '*Poznámka.* Č. = číslo finální položky. Verze 4: „shodná“ = stejné znění jako ve finální verzi. Verze 3 a pilotní verze: číslo položky v daném dotazníku (u verze 3 ve výchozím souboru 36 položek). V publikované 26položkové verzi z roku 2021 i ve verzi 4 z roku 2022 mají finální položky 16 a 17 obrácená čísla (17 a 16; [oddíl C.6](#sec-c-6)). „–“ = položka nemá v dané verzi protějšek. Hvězdička = párování, které bylo podle textové podobnosti nejisté a autor je posoudil jako tutéž položku v odlišném rámci (dvě z nich, u položek 15 a 17, se obsahově posunuly). Ostatní párování mají vysokou textovou podobnost.',
+    '*Poznámka.* Č. = číslo finální položky. Verze 4: „shodná“ = stejné znění jako ve finální verzi. Verze 3 a pilotní verze: číslo položky v daném dotazníku (u verze 3 ve výchozím souboru 36 položek). V publikované 26položkové verzi z roku 2021 i ve verzi 4 z roku 2022 mají finální položky 16 a 17 obrácená čísla (17 a 16; [oddíl C.6](#sec-c-6)). „–“ = položka nemá v dané verzi protějšek. Hvězdička = párování, které bylo podle textové podobnosti nejisté a autor je posoudil jako tutéž položku v odlišném rámci (dvě z nich, u položek 15 a 17, se obsahově posunuly). Ostatní mají aspoň polovinu slov společnou.',
 ]
 block = START + "\n" + "\n".join(lines) + "\n" + END
 
