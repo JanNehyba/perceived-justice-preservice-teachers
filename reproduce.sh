@@ -18,9 +18,11 @@ for nb in analyzy/notebooks/10_vinety.qmd analyzy/notebooks/20_psychometrie.qmd 
     echo "   (přeskočeno: $nb vyžaduje data mimo companion)"
 done
 
-echo "── doplňkové skripty (reliabilita skórů subškál, stabilita paralelní analýzy 2021)"
-(cd analyzy && Rscript scripts/reliabilita_kompozit.R && Rscript scripts/alfa_kohorty.R && Rscript scripts/parallel2021_stabilita.R) || \
-  echo "   (přeskočeno: doplňkový skript selhal)"
+echo "── doplňkové skripty (tabulky 8.2, 8.4 a B.1, výběr položek 2021, pilot 2020, citlivost, stabilita)"
+for s in deskriptivy_respondenti prumery_kohorty reliabilita_kompozit alfa_kohorty efa2020_pilot efa2021_vyber36 \
+         tier3_2020 citlivost_ordinal podklad_pet_faktoru stabilita_polozek_dimenze parallel2021_stabilita; do
+  (cd analyzy && Rscript "scripts/$s.R") || echo "   (skript $s selhal)"
+done
 
 echo "── figury knihy (z manifestů)"
 [ -x analyzy/figures/render_figures.sh ] && analyzy/figures/render_figures.sh || true

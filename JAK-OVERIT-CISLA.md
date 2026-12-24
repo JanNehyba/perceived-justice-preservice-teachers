@@ -12,6 +12,10 @@
 | `40_crosswave.qmd` | 8 | 45 minut |
 | `50_typology.qmd` | v knize není | 1 minutu |
 
+Tabulky 8.2, 8.4, B.1 a výběr položek v oddílu 6.4 počítají krátké skripty ve složce `analyzy/scripts/`: `prumery_kohorty.R`, `alfa_kohorty.R`, `deskriptivy_respondenti.R` a `efa2021_vyber36.R`. V RStudiu otevřete skript a klikněte na **Source**.
+
+Tabulku C.2, popis respondentů z let 2020 až 2022 a čištění dat z roku 2021 z veřejných dat spočítat nejde, protože původní odpovědi nejsou veřejné.
+
 **Přepočítat na vlastním počítači.** Spusťte `./reproduce.sh`, požadavky uvádí [README](README.md).
 
 ## Kde je která tabulka a obrázek
