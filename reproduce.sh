@@ -22,7 +22,7 @@ echo "── doplňkové skripty (tabulky 7.1, 8.2, 8.4, B.1, C.6 a C.9, výběr
 for s in deskriptivy_respondenti prumery_kohorty reliabilita_kompozit alfa_kohorty efa2020_pilot efa2021_vyber36 \
          tier3_2020 citlivost_ordinal podklad_pet_faktoru stabilita_polozek_dimenze parallel2021_stabilita \
          vesnice_osoby ohledy_na_zaka vyrazene_polozky_2021 skupiny_srovnani shoda_velikost_vzorku \
-         doplnky_struktury ega_kohorty; do
+         doplnky_struktury ega_kohorty citlivost_vek; do
   (cd analyzy && Rscript "scripts/$s.R") || echo "   (skript $s selhal)"
 done
 

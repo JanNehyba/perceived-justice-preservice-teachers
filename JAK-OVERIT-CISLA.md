@@ -6,6 +6,7 @@
 
 - soubor `.qmd` (složka `analyzy/notebooks/`): klikněte na **Render**
 - soubor `.R` (složka `analyzy/scripts/`): klikněte na **Source**
+- soubor `.py` (složka `analyzy/scripts/`): v záložce Terminal napište `python3 analyzy/scripts/` a jméno souboru
 
 Výpočet trvá do minuty, déle jen u těchto souborů: `10_vinety.qmd` 2 minuty, `20_psychometrie.qmd` a `30_network.qmd` 20 minut, `40_crosswave.qmd` 45 minut, `shoda_velikost_vzorku.R` 40 minut, `ega_kohorty.R` podle počítače 2 až 30 minut.
 
@@ -16,12 +17,15 @@ Výpočet trvá do minuty, déle jen u těchto souborů: `10_vinety.qmd` 2 minut
 | V knize | Přesná čísla | Co je počítá | Obrázek kreslí |
 |---|---|---|---|
 | tabulka 1.1, obrázek 4.1 (velikosti vzorků) | [`05_cisla.csv`](vystupy/tabulky/05_cisla.csv), [`06_cisla.csv`](vystupy/tabulky/06_cisla.csv), [`07_cisla.csv`](vystupy/tabulky/07_cisla.csv), [`08_cisla.csv`](vystupy/tabulky/08_cisla.csv) | [`10_vinety.qmd`](analyzy/notebooks/10_vinety.qmd), [`20_psychometrie.qmd`](analyzy/notebooks/20_psychometrie.qmd), [`40_crosswave.qmd`](analyzy/notebooks/40_crosswave.qmd) | [`fig_04_timeline.R`](analyzy/scripts/fig_04_timeline.R) |
+| tabulka 4.2, oddíl 4.2, kdo odpovídal na dotazník | [`04_respondenti_cisla.csv`](vystupy/tabulky/04_respondenti_cisla.csv) | [`deskriptivy_respondenti.R`](analyzy/scripts/deskriptivy_respondenti.R) (údaje z let 2020 až 2022 nejsou veřejné) |  |
+| oddíly 4.2 a C.7.2, výsledky bez lidí od 30 let | [`07_citlivost_vek_cisla.csv`](vystupy/tabulky/07_citlivost_vek_cisla.csv) | [`citlivost_vek.R`](analyzy/scripts/citlivost_vek.R) (část za rok 2021 potřebuje neveřejná data) |  |
 | tabulka 5.2 | [`05_vinety_deskriptiva.csv`](vystupy/tabulky/05_vinety_deskriptiva.csv) | [`10_vinety.qmd`](analyzy/notebooks/10_vinety.qmd) |  |
 | obrázek 5.1 | [`vinety_final.csv`](data/processed/vinety_final.csv) | přímo data | [`fig_05_vinety.R`](analyzy/scripts/fig_05_vinety.R) |
 | oddíl 5.4.3, kolik pravidel uznává jeden člověk | [`05_osoby_cisla.csv`](vystupy/tabulky/05_osoby_cisla.csv) | [`vesnice_osoby.R`](analyzy/scripts/vesnice_osoby.R) |  |
 | oddíl 6.3, pilotní verze 2020 | [`06_pilot2020_cisla.csv`](vystupy/tabulky/06_pilot2020_cisla.csv) | [`efa2020_pilot.R`](analyzy/scripts/efa2020_pilot.R) |  |
 | oddíl 6.4, výběr 26 z 36 položek | [`06_vyber36_naboje.csv`](vystupy/tabulky/06_vyber36_naboje.csv) | [`efa2021_vyber36.R`](analyzy/scripts/efa2021_vyber36.R) |  |
-| obrázek 7.1, tabulka B.1 | [`04_polozky_prumery.csv`](vystupy/tabulky/04_polozky_prumery.csv) | [`deskriptivy_respondenti.R`](analyzy/scripts/deskriptivy_respondenti.R) | [`fig_07_prumery.R`](analyzy/scripts/fig_07_prumery.R) |
+| oddíl 6.6, poznámky respondentů k položkám | [`06_poznamky_cisla.csv`](vystupy/tabulky/06_poznamky_cisla.csv) | [`poznamky_respondentu.py`](analyzy/scripts/poznamky_respondentu.py) (počty poznámek, jejich texty veřejné nejsou) |  |
+| obrázek 7.1, tabulka B.1 | [`04_polozky_prumery.csv`](vystupy/tabulky/04_polozky_prumery.csv), [`07_podily_polozek.csv`](vystupy/tabulky/07_podily_polozek.csv) | [`deskriptivy_respondenti.R`](analyzy/scripts/deskriptivy_respondenti.R), [`ohledy_na_zaka.R`](analyzy/scripts/ohledy_na_zaka.R) | [`fig_07_prumery.R`](analyzy/scripts/fig_07_prumery.R) |
 | tabulka 7.1, oddíl 7.2.2 | [`07_podily_polozek.csv`](vystupy/tabulky/07_podily_polozek.csv), [`07_ohledy_cisla.csv`](vystupy/tabulky/07_ohledy_cisla.csv) | [`ohledy_na_zaka.R`](analyzy/scripts/ohledy_na_zaka.R) |  |
 | tabulka 7.2 | [`07_cfa_modelfit.csv`](vystupy/tabulky/07_cfa_modelfit.csv) | [`20_psychometrie.qmd`](analyzy/notebooks/20_psychometrie.qmd) |  |
 | oddíly 7.3.2 a 7.3.4, neshoda modelu a velikost kohorty | [`07_velikost_vzorku_cisla.csv`](vystupy/tabulky/07_velikost_vzorku_cisla.csv) | [`shoda_velikost_vzorku.R`](analyzy/scripts/shoda_velikost_vzorku.R) |  |
