@@ -16,18 +16,22 @@ Užití:  python analyzy/scripts/poznamky_respondentu.py
 from __future__ import annotations
 
 import csv
+from collections import Counter
 from pathlib import Path
-
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "processed"
 K_POLOZKAM = {2020: 10, 2021: 17, 2022: 0, 2023: 2, 2024: 4, 2026: 0}
 
 
+def radky(soubor: str) -> list[dict]:
+    with open(DATA / soubor, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def main() -> None:
-    n = {r: len(pd.read_csv(DATA / f)) for r, f in ((2020, "justice_2020_clean.csv"), (2021, "justice_2021_pool36.csv"), (2022, "justice_2022_clean.csv"))}
-    n.update({int(k): int(v) for k, v in pd.read_csv(DATA / "justice_final.csv").groupby("wave").size().items()})
+    n = {r: len(radky(f)) for r, f in ((2020, "justice_2020_clean.csv"), (2021, "justice_2021_pool36.csv"), (2022, "justice_2022_clean.csv"))}
+    n.update({int(k): v for k, v in Counter(r["wave"] for r in radky("justice_final.csv")).items()})
     assert set(n) == set(K_POLOZKAM), n
     out = [(f"n_{r}", n[r]) for r in sorted(n)] + [(f"poznamky_{r}", K_POLOZKAM[r]) for r in sorted(n)]
     for jm, roky in (("do_vyberu", (2020, 2021)), ("po_vyberu", (2022, 2023, 2024, 2026))):
