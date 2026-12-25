@@ -26,4 +26,6 @@ if (file.exists(raw)) { p <- D("justice_2021_pool36.csv")[, sprintf("pool_%02d",
   PRI <- c("P","P","R","R","N","N","P","P","P","N","R","N","Z","Z","R","R","N","R","N","Z","Z","Z","R","P","P","N","Z","P","N","R","Z","Z","R","Z","N","P")[POOL]
   efa <- function(i) { L <- unclass(suppressWarnings(fa(p[i, POOL], nfactors = 4, fm = "minres", rotate = "oblimin", cor = "poly"))$loadings); s <- sapply(1:4, function(k) names(which.max(tapply(L[, k]^2, PRI, sum)))); stopifnot(!anyDuplicated(s)); sum(s[apply(abs(L), 1, which.max)] == PRI) }
   set.seed(2021); m$efa2021_na_svem <- efa(sort(u)); m$efa2021_na_svem_bez <- efa(j) }
+# Bez neveřejných dat zůstanou v tabulce dřívější hodnoty za rok 2021
+f0 <- file.path(ROOT, "vystupy", "tabulky", "07_citlivost_vek_cisla.csv"); if (!file.exists(raw) && file.exists(f0)) { h <- read.csv(f0, colClasses = "character"); h <- h[grepl("2021", h$metric), ]; m[h$metric] <- h$value }
 o <- data.frame(metric = names(m), value = vapply(m, as.character, "")); write.csv(o, file.path(ROOT, "vystupy", "tabulky", "07_citlivost_vek_cisla.csv"), row.names = FALSE); print(o, row.names = FALSE)
