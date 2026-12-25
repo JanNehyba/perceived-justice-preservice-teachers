@@ -36,6 +36,11 @@ for (y in names(W)) {
   put(paste0("n_", y), nrow(d)); put(paste0("n_pohlavi_", y), length(poh))
   put(paste0("zeny_podil_", y), round(mean(grepl("^[Žž]", poh)), 4))
   put(paste0("vek_n_", y), length(v)); put(paste0("vek_median_", y), median(v))
+  # Rozpětí věku a rozložení sběru v měsících (tabulka 4.2, oddíl 4.2)
+  put(paste0("vek_q1_", y), quantile(v, .25, names = FALSE)); put(paste0("vek_q3_", y), quantile(v, .75, names = FALSE))
+  put(paste0("vek_30plus_n_", y), sum(v >= 30)); put(paste0("vek_30plus_podil_", y), round(mean(v >= 30), 4))
+  mes <- substr(as.character(d$datum), 1, 7); mes[is.na(mes) | !grepl("^[0-9]{4}-[0-9]{2}$", mes)] <- "bez_data"
+  for (k in sort(unique(mes))) { put(paste0("sber_", y, ":", k), sum(mes == k)); put(paste0("sber_podil_", y, ":", k), round(mean(mes == k), 4)) }
   put(paste0("zkusenost_podil_", y), round(mean(z), 4))
   zeny <- c(zeny, mean(grepl("^[Žž]", poh))); med <- c(med, median(v)); zk <- c(zk, mean(z))
 }

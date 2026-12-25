@@ -30,6 +30,7 @@ dohledatelné ze skriptu + verze dat** (pravidlo CLAUDE.md).
 Škály (potvrzeno autorem 10. 7. 2026): 2020–2022 souhlasová („Silně NEsouhlasím … Silně
 souhlasím"), 2023+ spravedlnostní („Zcela NEspravedlivé … Zcela spravedlivé").
 **Hranice srovnatelnosti škál = mezi 2022 a 2023.** Vlna 2025 neexistuje (sběr nebyl).
+Forma studia (prezenční, kombinovaná) se v dotaznících nezjišťovala. Lidí od 30 let je v letech 2021 a 2024 asi 8 %, jinde nejvýš 2 %; výsledky bez nich ověřuje `analyzy/scripts/citlivost_vek.R`.
 Soubor „2020komb" (kombinovaní studenti, n=46, jiná populace, obsahoval plná jména)
 byl na pokyn autora vyřazen a smazán (10. 7. 2026).
 

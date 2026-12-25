@@ -16,6 +16,11 @@ for (f in names(MAP)) { m[[paste0("podil_min_", f)]] <- round(min(P$spravedlive[
 o <- order(-P$sd); m$nejvic_rozdeluje <- paste(sprintf("%d (SD %.2f)", o[1:6], P$sd[o[1:6]]), collapse = "; ")
 # Pořadí 26 jednání v jednotlivých kohortách (Spearman)
 W <- sapply(split(I, d$wave), colMeans); r <- cor(W, method = "spearman"); m$poradi_shoda_min <- round(min(r[lower.tri(r)]), 3); m$poradi_shoda_max <- round(max(r[lower.tri(r)]), 3)
+# Nejvýš a nejníž hodnocené jednání každého principu v každé kohortě
+for (f in names(MAP)) { h <- W[sprintf("item_%02d", MAP[[f]]), ]; m[[paste0("nejvys_", f)]] <- paste(unique(apply(h, 2, function(x) MAP[[f]][which.max(x)])), collapse = " "); m[[paste0("nejniz_", f)]] <- paste(unique(apply(h, 2, function(x) MAP[[f]][which.min(x)])), collapse = " ") }
+# Rozdíly sousedních principů u téhož člověka (průměr položek), párový t interval
+S <- sapply(MAP, function(i) rowMeans(I[, i])); for (q in list(c("procedural", "merit"), c("merit", "equality"), c("equality", "needs"))) { t <- t.test(S[, q[1]], S[, q[2]], paired = TRUE)
+  k <- paste0("rozdil_", q[1], "_", q[2]); m[[k]] <- round(t$estimate[[1]], 4); m[[paste0(k, "_lo")]] <- round(t$conf.int[1], 4); m[[paste0(k, "_hi")]] <- round(t$conf.int[2], 4) }
 # Dvojí zásada u téhož člověka: stejná pozornost všem (14) a víc péče nejpotřebnějším (5)
 m$oboji_14_a_5 <- round(mean(I$item_14 >= 5 & I$item_05 >= 5), 4); m$oboji_16_a_11 <- round(mean(I$item_16 >= 5 & I$item_11 >= 5), 4)
 # Skupiny ohledů: pojmenovaná nebo vnější okolnost (4 rozvod, 17 nemoc, 18 přestup) proti potížím s učivem (9 obtížný předmět, 11 jiné úkoly)
@@ -25,6 +30,6 @@ m$okolnost_ucivo_lo <- round(t$conf.int[1], 4); m$okolnost_ucivo_hi <- round(t$c
 for (w in sort(unique(d$wave))) m[[paste0("okolnost_ucivo_rozdil_", w)]] <- round(mean((a - b)[d$wave == w]), 4)
 # Rok 2021, 36 položek: podíl souhlasu u ohledů na žáka
 p <- D("justice_2021_pool36.csv"); m$n_2021 <- nrow(p)
-N <- c(svp_tempo = 26, svp_hodnoceni = 35, nemoc = 17, rozvod = 5, pece = 6, prestup = 19, jine_ukoly = 12, obtiznost = 10)
+N <- c(svp_tempo = 26, svp_hodnoceni = 35, nemoc = 17, rozvod = 5, pece = 6, prestup = 19, jine_ukoly = 12, obtiznost = 10, nejlepsi_prumer = 27)
 for (k in names(N)) { x <- p[[sprintf("pool_%02d", N[[k]])]]; m[[paste0("souhlas_2021_", k)]] <- round(mean(x >= 5), 4); m[[paste0("prumer_2021_", k)]] <- round(mean(x), 2) }
 o <- data.frame(metric = names(m), value = vapply(m, as.character, "")); write.csv(o, TAB("07_ohledy_cisla.csv"), row.names = FALSE); print(o, row.names = FALSE)
