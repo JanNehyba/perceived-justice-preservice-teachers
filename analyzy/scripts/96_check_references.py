@@ -97,6 +97,8 @@ def lead_surname(author_segment: str) -> str | None:
 
 def strip_noncited(text: str) -> str:
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    # rok původního vydání podle APA 7: (Rawls, 1971/1999) se v seznamu hledá pod 1999
+    text = re.sub(r"\b1[89]\d\d/(?=(?:19|20)\d\d\b)", "", text)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"^>[^\n]*$", " ", text, flags=re.M)
     m = re.search(r"\n#{2,4}\s+(?:References?|Literature|Literatura)\b", text, re.I)

@@ -26,6 +26,9 @@ Jednotná česká terminologie knihy a anglické ekvivalenty pro anglický abstr
 | merit / desert | zásluhy | princip (dotazník i viněty); **NE** „ekvita" (D15) |
 | equity (Adams) | teorie spravedlnosti (*equity theory*) | NE „teorie spravedlnosti směny“ (oprava 17. 12. 2026); anglický termín jednou vysvětlit u Adamse, jinak „zásluhy" (D15); v kap. 3 „spravedlivost (equity)" vzdělávací politiky zůstává |
 | equal opportunity | rovné příležitosti | princip (jen viněty) |
+| formal equality of opportunity / fair equality of opportunity | formální pojetí rovných příležitostí / přísnější pojetí | Rawls (1971/1999), 2.3.1; Červená ves = formální |
+| option luck / brute luck | riziko, které člověk vědomě podstoupil / smůla, která ho potká bez vlastního rozhodnutí | Dworkin (1981), 2.3.2; bez českého termínu, vždy opisem |
+| weak / strong humane justice | užší / širší cesta pomoci znevýhodněným | Jencks (1988), 2.3.2 |
 | chance / lottery | náhoda | princip (jen viněty) |
 | caste / social groups | společenské skupiny; při prvním výskytu „pevně dané společenské skupiny" | princip (jen viněty, Žluté město); administrované znění viněty slovo „kasta" nepoužívá; „kasta" jen u Walzera (kap. 2) (D14) |
 | self-report questionnaire | sebeposuzovací dotazník | NE „sebehodnoticí“ (rozhodnutí autora 17. 12. 2026; název práce Nehyba, 2021a, se nemění); nástroj, v knize druhý proud (dotazník) |
