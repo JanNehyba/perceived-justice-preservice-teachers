@@ -148,7 +148,6 @@ Pojmy navržené ve zprávách o čitelnosti. Vysvětlení je ve znění, jaké 
 | LLM-based coder | kodér na bázi jazykového modelu | tři odděleně spuštěné modely skórovaly vlastnosti pojmů (příloha A) |
 | concept representation | reprezentace pojmů | způsob, jak pojmy popsat; kniha užívá skóry teoreticky definovaných vlastností (příloha A), popis textovými embeddingy je jen v doprovodném repozitáři |
 | text embedding | textový embedding | číselná reprezentace textu, v níž podobně formulované pasáže leží blíže u sebe; v knize se nevykazuje; výpočet je v doprovodném repozitáři |
-| acquiescence | akviescence | sklon souhlasit bez ohledu na obsah (6.6, 6.7) |
 | ceiling effect | stropový efekt | hromadění odpovědí v nejvyšší kategorii (7.2) |
 | lie scale | lži-škála | krátká lži-škála o šesti položkách sociálně žádoucího odpovídání ve verzi 2021, nahrazený inventářem BIDR (6.4, 6.5) |
 

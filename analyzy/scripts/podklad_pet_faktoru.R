@@ -58,6 +58,7 @@ for (n in c("2024", "2026")) {
   L <- list(cfa4 = a, cfa5 = b, esem4 = e4, esem5 = e5)
   for (k in names(L)) if (!is.null(L[[k]])) {
     p(sprintf("%s_%s_chi_df_cfi_rmsea_srmr", k, n), fit(L[[k]]))
+    p(sprintf("%s_%s_cfi", k, n), sprintf("%.3f", fitMeasures(L[[k]], "cfi.robust")))
     p(sprintf("%s_%s_konvergence_pripustnost", k, n), paste(lavInspect(L[[k]], "converged"),
       suppressWarnings(lavInspect(L[[k]], "post.check"))))
   }
