@@ -29,7 +29,7 @@ Raw data (contains or derives from identifiers), source questionnaire exports, t
 ## Verify the book's numbers (three ways)
 Every hard number in the book is anchored to a **number manifest** (`vystupy/tabulky/<chapter>_cisla.csv`) produced by an analysis notebook. A plain-language Czech guide is in [`JAK-OVERIT-CISLA.md`](JAK-OVERIT-CISLA.md).
 1. **No install (2 min).** Open the manifest CSV for a chapter and look up the number from the book. When the book is built, every hard number in its text is automatically searched for in the output tables in `vystupy/tabulky/`; the build fails if a number is missing.
-2. **In the browser (Binder).** Click the Binder badge above and render a notebook in `analyzy/notebooks/`. The first launch takes about 15 minutes. The environment uses R 4.5 with the package versions of `renv.lock` (CRAN snapshot of 10 July 2026); all five notebooks were last run in it on 24 December 2026.
+2. **In the browser (Binder).** Click the Binder badge above and render a notebook in `analyzy/notebooks/`. The first launch takes about 15 minutes. The environment uses R 4.5 with the package versions of `renv.lock` (CRAN snapshot of 10 July 2026); the notebooks and scripts behind the numbers in the book were last run in it on 26 December 2026, with no difference from the published tables.
 3. **Locally.** `./reproduce.sh` restores the R environment (`renv`), renders the notebooks, regenerates figures, and runs the gates.
 
 ## Reproduce

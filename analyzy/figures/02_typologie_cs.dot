@@ -11,7 +11,7 @@ digraph typologie {
 
   ROOT [label="Spravedlnost", fillcolor="white", color="black", penwidth=1.5, fontsize=10.5];
 
-  DIST  [label="Distributivní spravedlnost\n(co se rozděluje)", fillcolor="#FFD9B8", color="#FF7300", width=1.95];
+  DIST  [label="Distributivní spravedlnost\n(kdo co dostane)", fillcolor="#FFD9B8", color="#FF7300", width=1.95];
   PROC  [label="Procedurální spravedlnost\n(jak se rozhoduje)", fillcolor="#0000DC", fontcolor="white", color="#0000DC", width=1.95];
   INTER [label="Interakční spravedlnost\n(jak se s lidmi jedná)", fillcolor="#EFEFEF", fontcolor="#444444", color="#8A8A8A", style="rounded,filled,dashed", width=1.95];
   RECT  [label="Odpověď na křivdu", fillcolor="#EFEFEF", fontcolor="#444444", color="#8A8A8A", style="rounded,filled,dashed", width=1.95];

@@ -3,7 +3,7 @@
 -- Text v souborech se nemění, jde jen o sazbu.
 
 local NBSP = "\u{00A0}"
-local ODKAZ = { "^[Kk]apitol", "^kap%.$", "^[Oo]ddíl", "^[Pp]řílo[hz]", "^[Tt]abul", "^[Oo]bráz", "^[Ss]tudi[eí]$", "^VO$" }
+local ODKAZ = { "^[Kk]apitol", "^kap%.$", "^[Oo]ddíl", "^[Pp]řílo[hz]", "^[Tt]abul", "^[Oo]bráz", "^[Ss]tudi[eí]$", "^[Pp]olož", "^VO$", "^č%.$", "^s%.$" }
 
 local function predlozka(s)
   s = s:gsub("^[%(„\"‚]+", "")
@@ -26,8 +26,9 @@ end
 -- značky n, κ, α, OR, IS před rovnítkem a číslo před %
 local ZNACKY = { n = true, g = true, ["κ"] = true, ["α"] = true, OR = true, AC1 = true, CFI = true, RMSEA = true, SRMR = true, IS = true, AI = true, VO = true, SEL = true, PBIS = true, NVC = true, CFA = true, ESEM = true, IVP = true }
 local function znacka(s) s = s:gsub("^[%(]+", ""); return ZNACKY[s] == true end
--- „1 359“ a v tabulce „5 anotátorek“ se nerozdělí
+-- „1 359“ se nerozdělí a číslo zůstane u počítaného slova („315 studentů“, IJP: Zalomení řádků), řádek nezačíná rovnítkem
 local function tisice(a, d) return a:match("^[^%d,]*%d%d?%d?$") ~= nil and d:match("^%d%d%d%f[^%d]") ~= nil end
+local function pocet(a, d) return a:match("^%(?%d%d?%d?$") ~= nil and d:match("^[a-z\195-\197]") ~= nil end
 
 -- statistické značky kurzívou podle APA 7 (sekce 6.44): n = 744, p < 0,001, M = 5,50; řecká písmena a zkratky (CFI, OR) stojatě
 local KURZIVA = { n = true, N = true, p = true, r = true, d = true, M = true, SD = true, Mdn = true, V = true, Z = true, g = true }
@@ -69,12 +70,18 @@ function Inlines(puvodni)
       local d = prvni(inl[i + 2]) or ""
       if predlozka(a.text) or (odkaz(a.text) and (d:match("^%d") or d:match("^[A-F]%f[%A]"))) then
         inl[i + 1] = pandoc.Str(NBSP)
-      elseif (a.text:match("%d$") and d:match("^%%")) or tisice(a.text, d) or (znacka(a.text) and d:match("^=")) or ((a.text == "=" or a.text == "<") and d:match("^[%d−]")) then
+      elseif (a.text:match("%d$") and d:match("^%%")) or tisice(a.text, d) or pocet(a.text, d) or d == "=" or (znacka(a.text) and d:match("^=")) or ((a.text == "=" or a.text == "<") and d:match("^[%d−]")) then
         inl[i + 1] = pandoc.Str(NBSP)
       end
     end
   end
   return inl
+end
+
+-- názvy se spojovníkem (gpt-4o, Edustories-en, Clunies-Ross) se na konci řádku netrhají, jinak by se spojovník musel opakovat (IJP: Spojovník)
+function Str(el)
+  if not FORMAT:match("latex") or el.text:match("/") or #el.text > 34 then return nil end
+  if el.text:match("%a%-%d") or el.text:match("%-en%f[%A]") or el.text:match("%-k%d") or el.text:match("%u%l+%-%u%l+") or el.text:match("%u%u%-%u%u") or el.text:match("lži%-") then return pandoc.RawInline("latex", "\\mbox{" .. el.text:gsub("([%%&#$_{}])", "\\%1") .. "}") end
 end
 
 -- v buňkách tabulek zůstane číslo u svého slova

@@ -8,7 +8,7 @@
 - soubor `.R` (složka `analyzy/scripts/`): klikněte na **Source**
 - soubor `.py` (složka `analyzy/scripts/`): v záložce Terminal napište `python3 analyzy/scripts/` a jméno souboru
 
-Výpočet trvá do minuty, déle jen u těchto souborů: `10_vinety.qmd` 2 minuty, `20_psychometrie.qmd` a `30_network.qmd` 20 minut, `40_crosswave.qmd` 45 minut, `shoda_velikost_vzorku.R` 40 minut, `ega_kohorty.R` podle počítače 2 až 30 minut.
+V Binderu trvá většina výpočtů do minuty. Déle počítají `20_psychometrie.qmd` a `ega_kohorty.R` (asi 4 minuty), `30_network.qmd` (asi 20 minut) a `shoda_velikost_vzorku.R` (20 až 50 minut). Sezení v Binderu může po hodině skončit, proto dlouhé výpočty pouštějte po jednom.
 
 **3. Přepočítat na vlastním počítači.** Spusťte `./reproduce.sh`, požadavky uvádí [README](README.md).
 
