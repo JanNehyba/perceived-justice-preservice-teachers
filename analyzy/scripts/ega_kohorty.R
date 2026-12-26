@@ -11,7 +11,7 @@ d <- read.csv(file.path(ROOT, "data", "processed", "justice_final.csv")); m <- l
 ega <- function(x) suppressWarnings(suppressMessages(EGA(x, model = "glasso", algorithm = "walktrap", plot.EGA = FALSE)))
 prevazuje <- function(e) vapply(split(PR, e$wc), function(p) names(which.max(table(p))), "")   # princip, který v každé skupině převažuje
 mimo <- function(e) which(unname(prevazuje(e)[as.character(e$wc)]) != PR)                       # položky ve skupině s jiným principem
-jadra <- if (.Platform$OS.type == "unix") parallel::detectCores() else 1L
+jadra <- if (.Platform$OS.type == "unix") 2L else 1L   # dva procesy, výsledek na jejich počtu nezávisí; na serveru s mnoha jádry by jich víc zaplnilo paměť (Binder má 2 GB)
 set.seed(20261225)
 for (w in c(2023, 2024, 2026)) { x <- d[d$wave == w, IT]; z <- ega(x); m[[paste0("skupin_", w)]] <- z$n.dim; o <- mimo(z); m[[paste0("polozek_u_sveho_principu_", w)]] <- 26 - length(o); m[[paste0("polozka_jinde_", w)]] <- paste(o, collapse = "+")
   print(split(IT, z$wc)); radky <- replicate(NB, sample.int(nrow(x), replace = TRUE), simplify = FALSE)
