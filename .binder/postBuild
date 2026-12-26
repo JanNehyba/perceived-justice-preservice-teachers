@@ -1,0 +1,5 @@
+#!/bin/bash
+# RStudio nepřebírá nastavení ze souboru start, proto se počet vláken omezí i v nastavení R (důvod je v souboru start).
+set -e
+printf 'OPENBLAS_NUM_THREADS=1\nOMP_NUM_THREADS=1\n' >> "$HOME/.Renviron"
+echo 'if (requireNamespace("RhpcBLASctl", quietly = TRUE)) RhpcBLASctl::blas_set_num_threads(1)' >> "$HOME/.Rprofile"

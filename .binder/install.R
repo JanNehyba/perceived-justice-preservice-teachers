@@ -14,5 +14,6 @@ install.packages(c(
   "fpc", "tidyLPA", "mclust",                                # shlukování a analýza latentních profilů
   "cluster", "dendextend", "ape", "phangorn",                # typologie (stromy, tanglegram)
   "irr",                                                     # míry shody (Krippendorff, kappa)
-  "knitr", "rmarkdown"                                       # render Quarto notebooků
+  "knitr", "rmarkdown",                                      # render Quarto notebooků
+  "RhpcBLASctl"                                              # počet vláken (viz .binder/start)
 ))
