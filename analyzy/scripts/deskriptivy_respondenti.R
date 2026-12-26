@@ -16,7 +16,7 @@ M <- list(); put <- function(k, v) M[[k]] <<- v
 fin <- read.csv(file.path(PROC, "justice_final.csv"), encoding = "UTF-8")
 MAP <- list(procedural = c(1,2,6,7,8,23,24,26), equality = c(3,10,14,15,16,22), needs = c(4,5,9,11,17,18), merit = c(12,13,19,20,21,25))
 im <- colMeans(fin[, sprintf("item_%02d", 1:26)])
-# Průměr a směrodatná odchylka každé položky (tabulka D.9 v příloze D), seřazeno od nejvyššího průměru
+# Průměr a směrodatná odchylka každé položky (tabulka B.1 v příloze B), seřazeno od nejvyššího průměru
 PRI <- c(procedural = "procedurální", equality = "rovnost", needs = "potřeby", merit = "zásluhy")
 isd <- apply(fin[, sprintf("item_%02d", 1:26)], 2, sd)
 pr <- character(26); for (n in names(MAP)) pr[MAP[[n]]] <- PRI[[n]]

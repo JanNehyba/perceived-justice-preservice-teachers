@@ -1,9 +1,8 @@
 #!/usr/bin/env Rscript
-# Figury typologie (kap. 2.7 + Příloha E) — jednotný styl (kniha/GRAFICKY-MANUAL.md).
-#  Figure 2.2  = 02_dendrogram_hlavni.png : ČITELNÝ Ward dendrogram 24 konceptů
-#                (nahrazuje nečitelný NeighborNet v kapitole; Janova výtka).
-#  Figure E.1  = E5_embed_dendrogram.png : embeddingový strom (druhý pohled).
-#  Figure E.2  = E5_tanglegram.png : tanglegram obou stromů.
+# Obrázky k typologii pojmů spravedlnosti (v knize nejsou), jednotný styl podle kniha/GRAFICKY-MANUAL.md.
+#  02_dendrogram_hlavni.png : Wardův dendrogram 24 konceptů.
+#  E5_embed_dendrogram.png : embeddingový strom (druhý pohled).
+#  E5_tanglegram.png : tanglegram obou stromů.
 # Vstup = ZMRAZENÁ konsensuální matice E5_consensus_matrix.csv (žádný přepočet kódování).
 suppressPackageStartupMessages({
   library(cluster); library(dendextend)

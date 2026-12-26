@@ -65,7 +65,7 @@ fitrow <- function(fit){
 # PRIMARY invariance ladder is thus MLR (items treated as continuous, robust SE) -> the legitimate
 # (interval-approximation) route to latent-mean comparison. ORDINAL evidence is supplied at the
 # CONFIGURAL level: a per-wave ordinal 4F CFA (estimable within a single wave) shows the structure
-# holds in each cohort. The network-side counterpart is the null NCT of E3.7 (chapter 7.4.4).
+# holds in each cohort. The network-side counterpart is the null NCT of E3.7 in 30_network.qmd (section 8.2.3).
 dg <- d[,c("wave",ITEMS)]; dg$wave <- as.character(dg$wave)
 put("tier1_ordinal_note","full ordinal multigroup infeasible (empty low categories); MLR primary + per-wave ordinal configural + NCT")
 # freeze the empty-category diagnostic that justifies MLR (traceability)

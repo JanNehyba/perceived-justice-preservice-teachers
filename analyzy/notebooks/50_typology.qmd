@@ -1,13 +1,13 @@
 ---
 title: "E5.1 — Conceptual-similarity dendrogram of justice concepts"
-subtitle: "habilitace-1; result for chapter 2.7 (method in Appendix E)"
+subtitle: "supplementary analysis, not used in the book"
 date: "2026-07-11"
 format: { html: { toc: true } }
 execute: { warning: false, message: false }
 ---
 
 <!--
-  E5.1 per Appendix E. Inputs: three cross-provider coder matrices
+  E5.1. Inputs: three cross-provider coder matrices
   (typology_matrix_{opus,openai,glm}.csv). Reliability across providers -> consensus ->
   Gower distance -> NeighborNet + Ward exploratory similarity maps; no a priori families.
   Human-validation and the character-free convergence check are appended by the

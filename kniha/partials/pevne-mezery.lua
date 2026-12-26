@@ -24,7 +24,7 @@ local function prvni(el)
 end
 
 -- značky n, κ, α, OR, IS před rovnítkem a číslo před %
-local ZNACKY = { n = true, g = true, ["κ"] = true, ["α"] = true, OR = true, AC1 = true, CFI = true, RMSEA = true, SRMR = true }
+local ZNACKY = { n = true, g = true, ["κ"] = true, ["α"] = true, OR = true, AC1 = true, CFI = true, RMSEA = true, SRMR = true, IS = true, AI = true, VO = true, SEL = true, PBIS = true, NVC = true, CFA = true, ESEM = true, IVP = true }
 local function znacka(s) s = s:gsub("^[%(]+", ""); return ZNACKY[s] == true end
 -- „1 359“ a v tabulce „5 anotátorek“ se nerozdělí
 local function tisice(a, d) return a:match("^[^%d,]*%d%d?%d?$") ~= nil and d:match("^%d%d%d%f[^%d]") ~= nil end

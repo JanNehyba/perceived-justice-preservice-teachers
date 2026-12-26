@@ -7,13 +7,13 @@ POZOR: samostatný nástroj, NEsměšovat s dotazníkem (proud #1). Jiná jednot
 (respondent × 6 vesnic), jiná škála-použití a ŠIRŠÍ taxonomie: 6 principů
 spravedlnosti (dotazník má 4).
 
-Vstup:  data/raw/vinety_vesnice_2019.xlsx  (Sheet1: r0 hlavička, r1 Medián, r2 Průměr, r3.. respondenti)
+Vstup:  data/raw/vinety_vesnice_2019_v2.xlsx  (Sheet1: r0 hlavička, r1 Medián, r2 Průměr, r3.. respondenti)
 Výstupy (data/processed/):
-  - vinety_final.csv        wide: respondent × 6 vesnic + demografie (146 řádků)
-  - vinety_long.csv         long: respondent × princip (876 řádků)
+  - vinety_final.csv        wide: respondent × 6 vesnic + demografie (315 řádků)
+  - vinety_long.csv         long: respondent × princip (1 890 řádků)
   - codebook_vinety.csv/md  6 vesnic → barva, princip (CZ/EN), krátké znění viněty, škála
 
-Integritní kontrola: přepočtené průměry musí odpovídat řádku 'Průměr' v originálu.
+Integritní kontrola: rozsah 1 až 7, bez chybějících hodnot.
 """
 
 from pathlib import Path

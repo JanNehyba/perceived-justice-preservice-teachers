@@ -36,6 +36,8 @@ format:
     header-includes:
       - |-
         \setlength{\emergencystretch}{3em}
+        % žádný osamocený řádek odstavce na začátku ani na konci strany
+        \widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
         \AtBeginDocument{\hyphenation{RMSEA SRMR ESEM WLSMV BIDR PBIS EBICglasso}}
         % Velke figury: neroztahovat stranu vertikalne, kdyz LaTeX odsune float
         % (symptom: obri mezery za nadpisem/mezi odstavci, Underfull \vbox).

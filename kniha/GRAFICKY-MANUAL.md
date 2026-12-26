@@ -14,12 +14,12 @@ implementace: `analyzy/scripts/theme_book.R` (R) + hlavičky `.dot` souborů (Gr
 
 | Role | Barva | Kde |
 |---|---|---|
-| **Procedurální spravedlnost** | `#0000DC` MUNI modrá | kap. 2, 6, 7, 8, Příloha E — všude |
+| **Procedurální spravedlnost** | `#0000DC` MUNI modrá | kap. 2, 6, 7, 8 |
 | **Rovnost (equality)** | `#FF7300` PdF oranžová | dtto |
 | **Potřeby (needs)** | `#00AF3F` zelená (MU doplňková) | dtto |
 | **Zásluhy (merit)** | `#9100DC` fialová (MU doplňková) | dtto |
 
-**Rodiny typologie (kap. 2 + Příloha E):** distributivní `#FF7300` (rovnost/potřeby/zásluhy
+**Rodiny typologie (v knize nejsou):** distributivní `#FF7300` (rovnost/potřeby/zásluhy
 jsou její jemnější členění — ladí s oranžovou rovností) · procedurální `#0000DC` (shodná
 s principem) · interakční `#00AF3F` · rektifikační `#F01928` (MU červená) · makro `#767676`.
 

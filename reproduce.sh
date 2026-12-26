@@ -8,7 +8,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "── R prostředí (renv)"
-Rscript -e 'if (!requireNamespace("renv", quietly=TRUE)) install.packages("renv"); renv::restore(prompt=FALSE)' || true
+# Zámek renv.lock leží v analyzy/, balíčky se obnoví do vlastní knihovny a nezmění se tím nainstalované prostředí.
+mkdir -p analyzy/.repro-library
+Rscript --vanilla -e 'if (!requireNamespace("renv", quietly=TRUE)) install.packages("renv", repos="https://cloud.r-project.org"); renv::restore(project="analyzy", library="analyzy/.repro-library", prompt=FALSE)'
+export R_LIBS_USER="$PWD/analyzy/.repro-library"
 
 echo "── notebooky (render → manifesty čísel + reporty)"
 for nb in analyzy/notebooks/10_vinety.qmd analyzy/notebooks/20_psychometrie.qmd \

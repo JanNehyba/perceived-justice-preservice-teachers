@@ -1,4 +1,4 @@
-# Codebook — vinetova uloha 'vesnice' (jaro 2019, proud #2)
+# Kódová kniha: vinětová úloha „vesnice“ (jaro 2019, proud #2)
 
 Jednotka: respondent (n=315). Škála: 1-7 (1 = Naprosto NEspravedlivě — 7 = Naprosto spravedlivě). Šest principů spravedlnosti (širší taxonomie než 4 principy dotazníku).
 

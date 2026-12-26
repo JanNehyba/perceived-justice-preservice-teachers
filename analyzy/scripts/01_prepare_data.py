@@ -16,7 +16,6 @@ Vstupy (data/raw/):
 Výstupy (data/processed/):
   - codebook.csv / codebook.md    kodex 26 položek FINÁLNÍHO instrumentu (CZ + EN draft)
   - item_map.csv                  mapa položek napříč vlnami (drift)
-  - justice_final.csv             vyčištěný finální dataset (580×26, item_01..item_26)
   - justice_2021_clean.csv        vyčištěná vlna 2021 (ponechává vlastní číslování)
   - justice_2023_clean.csv        vyčištěná vlna 2023 (číslování shodné s 2324)
 
@@ -45,7 +44,7 @@ PRINCIPLE_EN = {
 }
 
 # EN DRAFT překlady 26 položek finálního (2023/2324) instrumentu.
-# !!! DRAFT — nutná revize (workflow Fable/Opus). Nejde o oficiální překlad nástroje.
+# Pracovní překlady, ne oficiální překlad nástroje.
 EN_DRAFT = {
     1:  "At the start of the year, it is important to me to clearly establish the rules of how the class works.",
     2:  "I clearly explain to pupils what I emphasize during oral examination.",
@@ -181,7 +180,7 @@ with open(OUT / "codebook.md", "w", encoding="utf-8") as f:
     f.write("# Codebook — finální dotazník spravedlnosti (2023/2324, 26 položek)\n\n")
     f.write("Škála: 1–7 (Zcela NEspravedlivé — Zcela spravedlivé). Reverzní položky: žádné "
             "(historicky reverzní položka byla v 2023 přeformulována na pozitivní, viz item 16).\n\n")
-    f.write("> EN znění jsou **DRAFT** překlady k revizi (workflow Fable/Opus), ne oficiální překlad nástroje.\n\n")
+    f.write("> Anglická znění jsou pracovní překlady, ne oficiální překlad nástroje.\n\n")
     f.write("| # | var | Princip (CZ/EN) | Znění CZ | Znění EN (draft) | Kontext | 2021 pool |\n")
     f.write("|---|-----|-----------------|----------|------------------|---------|-----------|\n")
     for r in codebook.itertuples():

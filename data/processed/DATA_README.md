@@ -2,7 +2,7 @@
 
 Dokumentace připravených dat. Generováno skripty v `analyzy/scripts/` z originálů
 v `zdrojove-texty/` a `data/raw/`. **Každé číslo v textu monografie musí být
-dohledatelné ze skriptu + verze dat** (pravidlo CLAUDE.md).
+dohledatelné ze skriptu a verze dat.**
 
 > ⚠️ Dva oddělené empirické proudy — nesměšovat: **#1 dotazník** (26 položek,
 > 4 principy) a **#2 viněty „vesnice"** (6 vesnic, 6 principů).
@@ -10,7 +10,7 @@ dohledatelné ze skriptu + verze dat** (pravidlo CLAUDE.md).
 
 ---
 
-## Proud #1 — Sebehodnotící dotazník spravedlnosti (7 kohort 2019–2026)
+## Proud #1: dotazník spravedlnosti (pět verzí 2019–2023, šest kohort 2020–2026)
 
 ### Inventář kohort
 | Vlna | n | Položek | Styl znění | Škála 1–7 | Extra | Sběr (z dat) |
@@ -31,8 +31,7 @@ dohledatelné ze skriptu + verze dat** (pravidlo CLAUDE.md).
 souhlasím"), 2023+ spravedlnostní („Zcela NEspravedlivé … Zcela spravedlivé").
 **Hranice srovnatelnosti škál = mezi 2022 a 2023.** Vlna 2025 neexistuje (sběr nebyl).
 Forma studia (prezenční, kombinovaná) se v dotaznících nezjišťovala. Lidí od 30 let je v letech 2021 a 2024 asi 8 %, jinde nejvýš 2 %; výsledky bez nich ověřuje `analyzy/scripts/citlivost_vek.R`.
-Soubor „2020komb" (kombinovaní studenti, n=46, jiná populace, obsahoval plná jména)
-byl na pokyn autora vyřazen a smazán (10. 7. 2026).
+Samostatný soubor 46 odpovědí kombinovaných studentů z roku 2020 do analýz nevstoupil.
 
 ### FINÁLNÍ analytický dataset
 **`justice_final.csv` — n = 744 = 247 (2023) + 333 (2024) + 164 (2026).**
@@ -63,12 +62,10 @@ Z Forms exportů odstraněno: `Uživatelské jméno` (e-mail), `Jakákoliv pozn�
 (volný text); timestamp zkrácen na datum; přidán syntetický `resp_id`.
 Ponecháno: pohlaví, rok narození, obory (kvaziidentifikátory), zkušenost (binární).
 Kontrola: rekurzivní grep zavináče přes `data/` nenajde nic (kromě této věty).
-> ✅ **Originální Forms zipy (s e-maily) byly z repozitáře SMAZÁNY 10. 7. 2026** — Jan je má
-> bezpečně zálohované mimo repo. V celém `habilitace-1/` už není žádný přímý identifikátor.
-> **Důsledek pro reprodukci:** `03_prepare_forms.py` nelze spustit od nuly bez těch originálů
-> (jsou offline). Pracovní vstup pipeline jsou nyní anonymizované `data/raw/forms_*_anonymized.csv`;
-> ty stačí ke všem analýzám. Tento (pracovní) repo NENÍ určen ke zveřejnění — veřejný prezentační
-> repo vznikne zvlášť a jen s anonymizovanými daty.
+Původní exporty formulářů s e-mailovými adresami ani jejich anonymizované přepisy (`data/raw/`)
+nejsou součástí veřejného repozitáře. Skripty 01 až 03 proto ukazují, jak data vznikla, ale bez
+těchto souborů je spustit nelze. Všechny notebooky ke knize vycházejí z očištěných souborů
+v `data/processed/`.
 
 ### Třístupňová srovnatelnost napříč kohortami (závazné pro analýzy)
 1. **{2023, 2024, 2026}** — identický nástroj i škála → plná měřicí invariance,
@@ -105,12 +102,4 @@ individuálního propojení s dotazníkem. Integrita: rozsah 1–7, bez chyběj�
 
 ---
 
-## Reprodukce
-```bash
-cd <repo-root>
-./.venv/bin/python habilitace-1/analyzy/scripts/01_prepare_data.py   # codebook, item_map, legacy soubory
-./.venv/bin/python habilitace-1/analyzy/scripts/02_prepare_vignettes.py  # proud #2
-./.venv/bin/python habilitace-1/analyzy/scripts/03_prepare_forms.py  # anonymizace + justice_final n=744 + BIDR + per-vlna + item_map_full
-```
-Skripty čtou `zdrojove-texty/` a `data/raw/` (originály se nemění) a zapisují jen
-`data/raw/forms_*` a `data/processed/`. Notebooky (EFA 2021, GGM 2324) čtou `data/raw/`.
+Jak výpočty zopakovat, popisuje soubor `JAK-OVERIT-CISLA.md` v kořeni veřejného repozitáře.

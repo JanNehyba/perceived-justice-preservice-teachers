@@ -274,9 +274,9 @@ cat("figures written\n")
 ```{r bidr}
 # BIDR = Paulhus (1991) BIDR-40 self-deceptive enhancement (SDE) subscale, items 1-20
 # WITHOUT original item 18 ("doubted ability as a lover") => 19 items, local numbering 01-19.
-# Keying inferred by matching CZ wordings to canonical BIDR: local reversed set =
-# {02,04,06,08,10,12,14,16,19} (original even-numbered items; local 19 = original 20).
-# TO CONFIRM BY AUTHOR (administered the scale). Scoring: continuous mean (primary),
+# Reversed items follow the source version of the Czech instrument: local set =
+# {02,04,06,08,10,12,14,16,19} (the even-numbered items of the source version; local 19 = item 20),
+# confirmed by the author on 11 July 2026. Scoring: continuous mean (primary),
 # Paulhus dichotomized count of extreme (6-7 after reversal) as sensitivity.
 b <- read.csv(file.path(PROC,"bidr_2023_2026.csv"))
 stopifnot(nrow(b)==744, all(b$resp_id==d$resp_id))

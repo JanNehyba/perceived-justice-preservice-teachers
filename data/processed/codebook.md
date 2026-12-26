@@ -2,7 +2,7 @@
 
 Škála: 1–7 (Zcela NEspravedlivé — Zcela spravedlivé). Reverzní položky: žádné (historicky reverzní položka byla v 2023 přeformulována na pozitivní, viz item 16).
 
-> EN znění jsou **DRAFT** překlady k revizi (workflow Fable/Opus), ne oficiální překlad nástroje.
+> Anglická znění jsou pracovní překlady, ne oficiální překlad nástroje.
 
 | # | var | Princip (CZ/EN) | Znění CZ | Znění EN (draft) | Kontext | 2021 pool |
 |---|-----|-----------------|----------|------------------|---------|-----------|

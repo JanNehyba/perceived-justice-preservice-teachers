@@ -105,7 +105,7 @@ local function sirky(tab, telo, znaku)
   return w, soucet, slovni, vysky(radky, w)
 end
 
-local function uprav(tab, znaku)
+local function uprav(tab, znaku, male)
   local telo = radky_tela(tab)
   local ns = #tab.colspecs
   local w, soucet, slovni, v = sirky(tab, telo, znaku)
@@ -169,8 +169,8 @@ local function uprav(tab, znaku)
   end
   -- výška v řádcích základního textu: řádek tabulky je nižší, mezi řádky je malá mezera
   local n = 0
-  for _, x in ipairs(v) do n = n + x * 0.68 + 0.16 end
-  return tab, math.ceil(n)
+  for _, x in ipairs(v) do n = n + x * (male and 0.61 or 0.68) + 0.16 end
+  return tab, n
 end
 
 -- samostatný odstavec s číslem podle APA: „Tabulka 7.2“
@@ -185,7 +185,7 @@ function Blocks(bloky)
     if b.t == "Table" then
       local pred = bloky[i - 1]
       local male = pred and pred.t == "RawBlock" and pred.text:match("footnotesize")
-      bloky[i], vyska[i] = uprav(b, male and ZNAKU_MALE or ZNAKU)
+      bloky[i], vyska[i] = uprav(b, male and ZNAKU_MALE or ZNAKU, male)
     end
   end
   local out, drz = pandoc.List(), {}
@@ -204,8 +204,8 @@ function Blocks(bloky)
             pozn = math.ceil(delka(pandoc.utils.stringify(x)) / 88) * 0.7; break
           end
         end
-        local cela = vyska[j] + math.ceil(pozn)
-        local n = (cela <= NEDELIT and cela or ZACATEK) + popisek + 2
+        local cela = vyska[j] + pozn
+        local n = string.format("%.1f", (cela <= NEDELIT and cela or ZACATEK) + popisek + 0.6)
         out:insert(pandoc.RawBlock("latex", "\\Needspace*{" .. n .. "\\baselineskip}"))
         for k = i, j - 1 do drz[k] = true end
       end

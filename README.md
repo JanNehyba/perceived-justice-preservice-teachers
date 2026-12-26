@@ -14,12 +14,12 @@ The first launch takes about 15 minutes.
 
 ## What is here
 - `data/processed/` — **anonymized** analytic datasets (no direct identifiers), codebooks, and the item/version crosswalk. Data-boundary notes in `data/processed/DATA_README.md`.
-- `analyzy/scripts/` — Python data-preparation scripts (01–03) and helper scripts.
-- `analyzy/notebooks/` — R (Quarto) analysis notebooks, one per empirical chapter.
+- `analyzy/scripts/` — Python data-preparation scripts (01–03) and R scripts that compute part of the tables.
+- `analyzy/notebooks/` — R (Quarto) analysis notebooks: four for the empirical chapters 5 to 8 and one (`50_typology.qmd`) that is not used in the book.
 - `analyzy/figures/` — figure sources (Graphviz).
 - `vystupy/tabulky/` — frozen number manifests (`<chapter>_cisla.csv`); every number in the book traces here.
 - `vystupy/obrazky/` — figures as used in the book.
-- `vystupy/export/habilitace-CZ.pdf` — the rendered monograph (in Czech, with an English abstract); its figure/table captions link directly back to the notebooks, scripts and datasets in this repository.
+- `vystupy/export/habilitace-CZ.pdf` — the rendered monograph (in Czech, with an English abstract). For every table and figure with results, [`JAK-OVERIT-CISLA.md`](JAK-OVERIT-CISLA.md) names the file with the exact numbers and the script that computes them.
 - `kniha/` — Quarto book build configuration.
 - `docs/` — a plain-language landing page (GitHub Pages) for non-technical readers.
 
@@ -34,12 +34,12 @@ Every hard number in the book is anchored to a **number manifest** (`vystupy/tab
 
 ## Reproduce
 - Analyses: render the Quarto notebooks in `analyzy/notebooks/` (R 4.5.3; packages pinned in `renv.lock`, completed on 10 October 2026 with the packages used only by the notebooks). Each notebook writes its manifest to `vystupy/tabulky/`.
-- Data prep: `python3 analyzy/scripts/03_prepare_forms.py` (Python 3.11; see `requirements.txt`).
+- Data prep: `analyzy/scripts/01_prepare_data.py` to `03_prepare_forms.py` document how the files in `data/processed/` were created. They need the original form exports, which are not public, so they cannot be run here.
 - Gates: `python3 analyzy/scripts/95_check_cisla.py` (every hard number in the prose is searched for in the output tables) and `analyzy/scripts/96_check_references.py` (citations ↔ references). Both need the chapter sources (`kapitoly/cs/`), which are not part of this repository; here the number gate stops with "nic k ověření" (nothing to check) instead of reporting success.
 - Book: `cd kniha && ./build.sh cs pdf` (Quarto; the book is in Czech; MUNI fonts not included — substitute or install locally).
 
 ## Ethics
-Participation was voluntary; the consent statement described anonymous academic and research use of the data (see the monograph's ethics appendix). In some cohorts the forms recorded an e-mail address; addresses and other direct identifiers were removed before analysis and are not present in this repository. The data keep gender, year of birth, fields of study and prior teaching experience; in combination these can be unique within a cohort.
+Participation was voluntary; the consent statement described anonymous academic and research use of the data (see the monograph's ethics appendix). In every year except 2022 the online forms also recorded an e-mail address if the respondent entered one; addresses and other direct identifiers were removed before analysis and are not present in this repository. The data keep gender, year of birth, fields of study and prior teaching experience; in combination these can be unique within a cohort.
 
 ## Cite
 See `CITATION.cff`. Please cite the monograph and the GitHub repository URL shown there.

@@ -157,6 +157,15 @@ for filename in files:
                   + "\n\n```{=latex}\n\\par\\endgroup\n```", text)
     text = obrazek_re.sub(obrazek_apa, text)
     text = tabulka_re.sub(lambda m: f"**Tabulka {m.group(1)}**\n\n*{nazev_bez_tecky(m.group(2))}*", text)
+    # literatura: předsazený první řádek (APA 7, 9.43), bez dělení slov, záhlaví na obou stranách
+    if filename == "99-references.md":
+        nadpis, zaznamy = re.match(r"\s*(# [^\n]+)\n(.*)\Z", text, re.S).groups()
+        jmeno = re.sub(r"\s*\{.*?\}", "", nadpis[2:]).strip()
+        text = (nadpis + "\n\n```{=latex}\n\\markboth{" + jmeno + "}{" + jmeno + "}\n\\begingroup\\raggedright\\hyphenpenalty=10000\\exhyphenpenalty=10000"
+                "\\setlength{\\parindent}{-1.27cm}\\setlength{\\leftskip}{1.27cm}\\csname @afterindenttrue\\endcsname\n```\n\n" + zaznamy.strip() + "\n\n```{=latex}\n\\par\\endgroup\n```\n")
+    # povinný anglický abstrakt se dělí podle anglických vzorů
+    if filename == "00-front-matter.md":
+        text = re.sub(r"(?ms)^(# Abstract \{\.unnumbered\}\n)(.*?)(?=^\{\{< pagebreak >\}\}|^# )", lambda m: m.group(1) + "\n::: {lang=en}\n" + m.group(2).strip() + "\n:::\n\n", text)
     # menší písmo až za popiskem tabulky, ne před ním
     text = re.sub(r"\\footnotesize\s*\n\s*\n(\*\*Tabulka [\w.]+\*\*\n\n\*[^\n]+\*)\n", r"\1\n\n\\footnotesize\n", text)
 
@@ -228,10 +237,13 @@ render_language() {
         "$PY" - "$coverpdf" "$bookpdf" <<'PY'
 import sys
 from pypdf import PdfWriter, PdfReader
+from pypdf.generic import NameObject, TextStringObject
 coverpdf, book = sys.argv[1], sys.argv[2]
 w = PdfWriter()
 w.append(PdfReader(coverpdf))   # 1. strana = obálka
 w.append(PdfReader(book))       # pak celá kniha
+w.add_metadata({"/Title": "Subjektivně vnímaná spravedlnost a její měření u studentů učitelství", "/Author": "Jan Nehyba"})
+w._root_object[NameObject("/Lang")] = TextStringObject("cs-CZ")
 with open(book, "wb") as f:
     w.write(f)
 print(f"cover prepended -> {book}")
